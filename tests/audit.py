@@ -23,7 +23,9 @@ def audit(name,b):
     assert not re.search(r'/(?:Use' + r'rs|Volu' + r'mes|pri' + r'vate/tmp)/',text),name
 with zipfile.ZipFile(package) as archive:
     packed=archive.namelist()
-    assert '__init__.py' in packed and 'LICENSE' in packed
+    expected={p.name for p in EXT.iterdir() if p.is_file() and p.suffix in {'.toml','.json','.py'}}
+    expected.update({'README.md','RESEARCH.md','CONTRIBUTING.md','LICENSE'})
+    assert len(packed)==len(expected) and set(packed)==expected, packed
     for item in packed:
         assert Path(item).name==item and not item.startswith('.')
         assert Path(item).suffix in ('.toml','.json','.py','.md') or item=='LICENSE'
@@ -33,7 +35,8 @@ with zipfile.ZipFile(package) as archive:
         if src.exists():
             assert src.read_bytes()==contents
         else:
-            assert (ROOT/item).read_bytes().replace(b'](lens_lab/',b'](')==contents
+            source=ROOT/('MANUAL.md' if item=='README.md' else item)
+            assert source.read_bytes().replace(b'](lens_lab/',b'](')==contents
 for path in [ROOT/'build.py',*sorted((ROOT/'tests').glob('*.py'))]:
     if path.name not in ('panel.py','inspect_api.py'):
         audit(path.name,path.read_bytes())

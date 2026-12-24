@@ -1,0 +1,21 @@
+{
+  "credit": "Authored and designed by Dustin Hollywood, NAKID™ PICTURES, LLC and STAGES AI, LLC · © 2027",
+  "format": "lens-lab/preset/1",
+  "family": "EDGE",
+  "squeeze": 1.0,
+  "mark": 32.0,
+  "gate": "KIT",
+  "fit": "HORIZONTAL",
+  "use_dof": true,
+  "glass": {
+    "lens": 32.0,
+    "sensor_width": 24.899999618530273,
+    "sensor_height": 24.0
+  },
+  "iris": {
+    "aperture_fstop": 2.0999999046325684,
+    "aperture_blades": 8,
+    "aperture_rotation": 0.39269909262657166,
+    "aperture_ratio": 1.0
+  }
+}

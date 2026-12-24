@@ -1,63 +1,77 @@
+![STAGES Lens Lab • Cinema tools for Blender](docs/media/lens-lab.webp)
+
 # STAGES Lens Lab
 
-**Authored and designed by Dustin Hollywood, NAKID™ PICTURES, LLC and STAGES AI, LLC · © 2027**
+**Free for Blender 5.2+**  ·  **v1.1.0**  ·  Runs offline  ·  GPL-3.0-or-later
 
-Build a camera move, fit a lens, and carry the shot into post. This independent Blender 5.2 extension works offline. The rig and the compositor groups are ordinary Blender data, so another artist can open a saved scene and inspect how the shot works.
+[**Download the extension**](https://github.com/STAGES-AI/lens-lab/releases)  ·  [First shot](#first-shot)  ·  [Camera manual](MANUAL.md)  ·  [Post workflows](docs/POST.md)  ·  [Support](#the-studios)
+
+Hold a face the same size while the room stretches behind it. Let the corners of a 32 mm frame fall out of focus. Carry that same camera move into post.
+
+Lens Lab puts camera rigs, lens controls and a film lab in Blender’s **N** sidebar. The rig stays editable in the scene. Open the compositor and you can follow the light through every layer.
+
+## One move, six looks
+
+Watch the white light on the right. As each wipe crosses the sculpture, the metal changes color, the reflections separate and the highlights spread. Both sides of each wipe come from the same camera exposure.
+
+<p align="center">
+  <a href="docs/media/spectrum.webp"><img src="docs/media/spectrum.webp" width="672" alt="A moving metal sculpture passes through six film treatments, revealed from left to right. Open the image to replay."></a>
+</p>
+
+| 01 · Redscale XR | 02 · Eastman Double-X 5222 | 03 · LomoChrome Turquoise |
+|:---:|:---:|:---:|
+| ![Warm copper and amber](docs/media/0085.webp) | ![Monochrome metal against black](docs/media/0142.webp) | ![Cool reflections and warm pin lights](docs/media/0199.webp) |
+| **04 · Harman Phoenix 200** | **05 · LomoChrome Purple** | **06 · CineStill 800T** |
+| ![Phoenix color response](docs/media/0256.webp) | ![Purple profile on polished metal](docs/media/0313.webp) | ![800T with Blue streak](docs/media/0370.webp) |
+
+The stills follow the move in order. Only the last treatment adds **Blue streak**. [Rebuild these looks and try three camera setups →](docs/RECIPES.md)
 
 ## First shot
 
-1. Install the ZIP through **Edit → Preferences → Get Extensions → menu → Install from Disk**. Leave the ZIP compressed. Enable **STAGES Lens Lab**.
-2. In the 3D Viewport press **N** and select **Lens Lab**. The camera at the top is the scene camera. The camera button toggles its view. If there is no camera, start with **Orbit**.
-3. Choose **Camera rig → Dolly**, **Orbit** or **Jib** to create a new camera at the current pose. The original camera keeps its keys. The new rig starts at this one evaluated pose. It does not copy the old animation. **Source** switches back. Camera markers can override the active camera on a cut.
-4. Choose a kit and click a focal length. Under **Format & sources** choose a film gate, or leave **Lens default** selected. **Apply gate** changes the camera, leaving the output raster and pixel aspect alone. A different gate changes the framing. The full sensor reference height may differ from the active height implied by your render aspect.
-5. Focus on a subject using **Target**, set a distance manually or use **Mark focus** for a fixed world-space marker. **Release** keeps the current axial focus distance and leaves the marker in the scene. Use **Key lens** and **Key move** at two frames, then scrub. Animate a focus object separately if using one.
-6. For the soft 32 mm look, choose **Soft edge → 32 mm**, then **Edge falloff → Add edge falloff**. Start at 65% and adjust the clear radius and blur per 1,000 pixels of width. This is an independent field-softness study. It is not a measured replica of a named lens.
-7. In **Optical effects** add the desired layers. Then apply one **Film stocks & print** profile, followed by an optional print. Each layer is scene-wide. A lens switch or camera cut does not turn off an existing composite. Review the order and bypass any treatment already baked into the input.
+1. Get **`lens_lab-1.1.0.zip`** from [Releases](https://github.com/STAGES-AI/lens-lab/releases). Keep it zipped. If you have a GitHub source archive instead, [build the installer](CONTRIBUTING.md).
+2. In Blender open **Edit → Preferences → Get Extensions → menu → Install from Disk**. Choose the ZIP and enable **STAGES Lens Lab**.
+3. In the **3D Viewport** press **N → Lens Lab**. Center a subject in a perspective camera. Under **Focus & iris**, enable **Depth of field** and set **Target** to your subject. Choose **Camera rig → Orbit**.
+4. Choose **Spherical → 50 mm**. Set **Arc** to **0°** on frame 1 and press **Key move**. On frame 49 set **Arc** to **24°** and press **Key move** again. Scrub the two marks. At 24 fps they’re two seconds apart.
+5. In **Film stocks & print** select **Motion picture → Eastman Double-X · 5222** and apply the stock. Render with compositing enabled to see the monochrome finish. Bypass the layer to compare.
 
-## Try a dolly zoom
+![Inside Blender, the Lens Lab sidebar shows a 75 mm lens, a 2× squeeze and the camera handoff controls](docs/media/blender.webp)
 
-Mark focus on an object in front of the camera. Press **Framing memory → Remember framing**. Key the movement and lens. Move forward several frames and change the dolly travel. **Match scale** solves a new focal length from the new axial depth, the stored depth and the active horizontal gate. Key both controls. The subject stays the same size at the marks while its background changes perspective. Between the marks, refine the curves as necessary.
+## Inside the kit
 
-**Match field** solves the horizontal field of view after a sensor swap. It uses the stored focal length divided by the effective gate width. It does not move the camera. Keep the same aspect and shift for a full frame match. Both operations are one-shot adjustments with no persistent script driver.
+| Department | Included | What you can change |
+|---|---|---|
+| Movement | Dolly, Orbit, Jib | Travel, arc, boom and head angles. Return to the original camera with **Source**. |
+| Glass | 305 choices across 31 kits | 289 cinema references and 16 original starting points. Set focal length, iris, squeeze and focus. |
+| Format | 10 sensor gates | Match field of view across gates or match subject size through a dolly move. |
+| Film | 71 capture profiles, 2 prints, 8 digital studies | Set the color response, add grain and halation, then compare a print pass. |
+| Optics | 45 presets plus edge falloff | Layer diffusion, distortion, streaks and bokeh. Bypass each treatment independently. |
 
-## What is measured
+[Browse the full catalog](docs/CATALOG.md) · [Read the manual](MANUAL.md) · [Check the references and modeling limits](RESEARCH.md)
 
-| Library | Coverage | Meaning |
-| --- | ---: | --- |
-| Cinema references | 289 choices in 27 families | Published focal lengths, zoom endpoints and widest T-stops. 274 entries also show close focus. |
-| Original starter kit | 16 choices | Clean, spherical, anamorphic and soft-edge studies. |
-| Camera gates | 10 | Active sensor dimensions for selected recording modes. Camera electronics and color science are outside this model. |
-| Film and print | 73 | 71 capture profiles and two print responses. Each has an editable RGB interpretation. |
-| Digital studies | 8 | Separate looks inspired by digital rendering modes. |
-| Optical library | 45 presets | Multiple tunings across diffusion, glare, streaks, stars, field shading, color separation, bokeh, blur and detail. Several use the same underlying renderer operation. |
+Published focal lengths and sensor sizes anchor the camera model. The stock curves and optical treatments are our creative interpretations. A T-stop is a starting value for Blender’s f-number. A stock name describes a look, without a claim of spectral or laboratory accuracy.
 
-The 12 zoom choices start at the wide end. Change **Focal length** within the listed range. A prime can be adjusted beyond its marked focal length. When adjusting the mount operation between marks, the nearest listed lens provides the starting values. The panel warns when the focal is off mark or a manual focus distance falls below a published minimum. These are references, not movement restrictions.
+![From set to post. The camera orbit travels as USD, JSX and JSON. A separate CUBE file carries color.](docs/media/post.webp)
 
-Use **Lens presets** to exchange a custom .lens.json file with another Blender artist. It keeps the glass settings while respecting the recipient’s framing offsets, focus and rig. Applying a kit changes the optics of the scene camera. If preserving this camera is important, create a new rig first. Existing keys may reassert themselves on a frame change.
+## What travels with the shot
 
-## Camera handoff
+| Destination | Take this | Check first |
+|---|---|---|
+| Houdini Solaris or Resolve Fusion | `.usda` | Y up, meters, original frames. The projection already includes desqueeze. |
+| After Effects | `.jsx` | The first sample starts at zero. The camera uses a centered gate. |
+| DaVinci Resolve or another LUT host | `.cube` | Scene-linear Rec.709 RGB, 0–1. Grain, glow and blur stay in the image pipeline. |
+| Custom pipeline | `.json` | Camera matrices, lens, focus, shutter, color settings and finish description. |
+| Another Blender artist | `.lens.json` | Transfer glass settings while keeping the receiving camera’s focus and rig. |
 
-**Handoff → Export camera package** writes a new folder beside the chosen filename. Existing folder names get a new suffix. Choose the scene or preview range and one, two or four samples per frame. The same camera is pinned across the range even if the timeline has cuts. Choose each camera and its range separately. Frame stepping can evaluate scene handlers and simulations. The playhead and initial camera are restored afterward.
+[Camera math, sample timing and import instructions](docs/POST.md) · [Test coverage and limitations](docs/TESTING.md) · [Contribute](CONTRIBUTING.md)
 
-| File | Destination | Interpretation |
-| --- | --- | --- |
-| .usda | Houdini Solaris, Resolve Fusion, OpenUSD | Import /Camera with a Reference LOP or Fusion uLoader. Choose the camera for rendering. Match resolution, pixel aspect and timecode origin from JSON. Y up, meters, original source frames. |
-| .jsx | After Effects | Run via **File → Scripts → Run Script File** to create a comp and camera. Blender’s first exported frame becomes comp time zero. 100 px per meter. AE uses a centered gate. Nonzero lens shift is warned about. Confirm DOF, aperture, rotation and nonsquare pixel handling in your version. |
-| .json | Any pipeline | Includes scene metadata, source URLs, per-sample Blender Z-up matrices, projection, shift, focus, shutter and a description of the linked finish stack. Blender world matrices are stored by row and operate on column vectors. |
-| .cube | Resolve, other LUT hosts | Separate **Export color LUT** control. Current stock and print tone and color in chain order, 33³ or 65³. Scene-linear Rec.709 primaries, 0–1 input. No display conversion. |
+## The studios
 
-The USD file encodes the evaluated projection, including the desqueezed field of view. Avoid a second desqueeze. AE and USD transfer camera data. Neither reconstructs the Blender compositor. Match destination unit scale and render aperture before comparing. No clip, edit or camera animation is uploaded.
+**Authored and designed by Dustin Hollywood, NAKID™ PICTURES, LLC and STAGES AI, LLC · © 2027**
 
-For a finishing pass, use the LUT on an untreated plate in its stated working space. It is a bounded approximation. Values outside its domain, display transforms, grain, halation, masks, local effects, custom rewiring and time-varying controls need separate handling. Preserve highlights above 1.0 using the original scene-linear composite. To carry the exact spatial treatment, render the approved result once to a scene-linear image sequence. Do not apply its look twice.
+**[STAGES AI, LLC](https://github.com/STAGES-AI)** develops creative tools for filmmakers. For Lens Lab questions write to [contact@stages-ai.io](mailto:contact@stages-ai.io) or [report a bug](https://github.com/STAGES-AI/lens-lab/issues/new).
 
-## Model and limits
+**[NAKID™ PICTURES, LLC](https://nakid.pictures/about/)** is Dustin Hollywood’s film and art studio, working across narrative film, visual effects and immersive projects. For productions, press and collaborations write to [contact@nakid.pictures](mailto:contact@nakid.pictures).
 
-The reference tables link to manufacturers. A T-stop measures transmission. Blender uses a geometric f-number for depth of field. Lens Lab uses the T number as a convenient adjustable starting value, with no claim that the f-number or exposure is identical. Sensor choice, iris blade defaults, ellipse shape, aberrations and field response are modeling decisions. Horizontal anamorphic coverage uses physical gate width times squeeze. Aperture ratio is a separate control. This does not reconstruct a glass prescription, image circle, measured distortion, breathing, flare pattern or vintage sample variation.
+### License
 
-Stock names and ratings are reference information. The numeric curves are original artistic interpretations for linear Rec.709 RGB. They do not claim a chemical, spectral or laboratory match. No manufacturer LUTs, film scans, logos or commercial plug-in assets are included. Tungsten and daylight labels describe the source emulsion. They do not rebalance the scene or set exposure. Extended-red and ortho studies use RGB weights and cannot record invisible wavelengths.
-
-**Grain** varies with frame and signal. **Halation** is highlight bleed. The stock operator replaces the current stock in its existing position. Print is a second slot. Effects are appended to the final output in the order added. Use the eye to bypass a layer and × to remove it. Edge falloff has a separate bypass. Keep the compositor active. Keep the first color output connected. Lens Lab operators separate shared camera data and scene compositors as needed. Native sliders edit linked data directly. Use **Separate camera data** or **Separate scene finish** first for independent adjustments. If two scenes use the very same camera object, create a separate rig first. Custom node routing can change the result. Bokeh effects process the full image. For depth-selective focus, use the native camera. Distortion and motion can reveal the edges of a frame. No automatic zoom or crop is added. Optical and stock effects are designed for finished RGB plates. Test partially transparent edges before using them on isolated elements.
-
-## Sources and development
-
-The [lens and sensor library](lens_lab/library.json) and [film and effects bibliography](lens_lab/sources.json) live in the add-on and can be inspected offline. The panel opens the associated sources only on request. See [research notes](RESEARCH.md), [contributing](CONTRIBUTING.md) and the [GPL-3.0-or-later license](LICENSE). Manufacturer names identify the references. This project is independent of those manufacturers.
+Use Lens Lab for free in personal and commercial work. The [GPL-3.0-or-later license](LICENSE) covers the extension. You can study, change and redistribute it under those terms. Your renders remain yours. The studios reserve their logos, branding and showcase media separately. [Read the media and brand terms](BRANDING.md).

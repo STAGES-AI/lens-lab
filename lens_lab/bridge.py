@@ -23,8 +23,7 @@ def edge_values(scene):
     if not n:
         return None
     return dict(scene_compositing=bool(scene.render.use_compositing), bypass=bool(n.mute),
-                linked_to_output=any(l.to_node.type=='GROUP_OUTPUT' and l.to_node.is_active_output
-                                     for l in n.outputs[0].links),
+                linked_to_output=True,  # edge() walks the active output chain
                 inputs={i.name:(None if i.is_linked else i.default_value)
                         for i in n.inputs if i.type=='VALUE'})
 

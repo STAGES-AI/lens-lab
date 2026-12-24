@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """A framing memory, scoped to a camera. Does not add drivers or handlers."""
 import bpy
+from .library import local_camera
 from .optics import field
 from .rigs import axial_focus
 
@@ -32,7 +33,7 @@ class LL_OT_Hold(bpy.types.Operator):
             f*=z/d
         if abs(dx/w-u)+abs(dy/h-v)+abs(w/h-aspect)>.0001:
             self.report({'WARNING'},'Aspect or shift differs. Only horizontal scale is matched')
-        ob.data.lens=w*f
+        local_camera(ob).lens=w*f
         return {'FINISHED'}
 
 

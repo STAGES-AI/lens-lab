@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Lens recipes use Blender camera data. The optional finish lives in a single compositor group."""
 import math
-from . import library
+from . import library, rigs
 import bpy
 from bpy.types import Operator
 from bpy.props import EnumProperty, FloatProperty
@@ -50,17 +50,22 @@ class LL_OT_Lens(Operator):
         if not ob or ob.type != 'CAMERA' or ob.data.type != 'PERSP':
             self.report({'WARNING'}, 'Choose a perspective camera or create a rig')
             return {'CANCELLED'}
-        if ob.data.users > 1:
-            ob.data = ob.data.copy()
-        cam = ob.data
         _,width,squeeze,stop,blades,rot,ratio = KITS[self.family]
-        width=library.select_gate(cam,context.scene.ll_gate,width)
+        mark = self.mm
         if self.family in library.GLASS:
-            row=next(row for row in library.GLASS[self.family]['data'] if abs(row[0]-self.mm)<.001)
-            stop=row[1]  # Numeric starting value only. The T-stop is shown separately.
-        cam['ll_mark']=self.mm
+            # Redo exposes a continuous focal length. Keep a marked lens for
+            # reference even when the user dials a focal between two primes.
+            def proximity(row):
+                first = row[0]
+                last = row[3] if len(row)>3 else first
+                return max(first-self.mm, self.mm-last, 0), abs(first-self.mm)
+            row=min(library.GLASS[self.family]['data'], key=proximity)
+            mark,stop=row[:2]
+        cam = library.local_camera(ob)
+        width=library.select_gate(cam,context.scene.ll_gate,width)
+        cam['ll_mark']=mark
         cam['ll_family'] = self.family
-        cam['ll_squeeze'] = squeeze
+        cam['ll_squeeze'] = float(squeeze)
         cam.sensor_fit = 'HORIZONTAL'
         cam.sensor_width = width * squeeze
         cam.lens = self.mm
@@ -81,7 +86,7 @@ class LL_OT_Squeeze(Operator):
     ratio: FloatProperty(default=1.5, min=1, max=3, precision=2)
 
     def execute(self, context):
-        cam = context.scene.camera.data
+        cam = library.local_camera(context.scene.camera)
         width = cam.sensor_width / cam.get('ll_squeeze',1.0)
         cam.sensor_fit = 'HORIZONTAL'
         cam.sensor_width = width * self.ratio
@@ -90,10 +95,23 @@ class LL_OT_Squeeze(Operator):
         return {'FINISHED'}
 
 
-def edge(scene):
+def shared_tree(tree):
+    return bool(tree and (tree.library or tree.users > 1 + int(tree.use_fake_user)))
+
+
+def local_tree(scene):
+    """Split only the scene graph. The layer's shader internals stay reusable."""
     tree = scene.compositing_node_group
-    if tree:
-        return next((n for n in tree.nodes if n.get('ll_finish') == 1 and n.type=='GROUP' and n.node_tree),None)
+    if shared_tree(tree):
+        tree = tree.copy()
+        scene.compositing_node_group = tree
+        rigs.local_action(tree)
+    return tree
+
+
+def edge(scene):
+    from .nodes import stack
+    return next((n for n in reversed(stack(scene)) if n.get('ll_finish') == 1),None)
 
 
 def socket(node, name, out=False):
@@ -168,12 +186,10 @@ def insert(scene, layer, factory=edge_group, label='Lens Lab  •  Edge finish',
         outs = [n for n in old.nodes if n.type == 'GROUP_OUTPUT' and n.is_active_output]
         if not outs or not outs[0].inputs or outs[0].inputs[0].type!='RGBA' or not outs[0].inputs[0].is_linked:
             raise ValueError('Connect the first color output in the existing compositor first')
-        if old.library or old.users > 1 + int(old.use_fake_user):
-            raise ValueError('Use a local single-user compositor for this scene first')
     group = factory()
-    tree = old or bpy.data.node_groups.new('LL • Scene finish','CompositorNodeTree')
+    tree = local_tree(scene) if old else bpy.data.node_groups.new('LL • Scene finish','CompositorNodeTree')
     if old:
-        out = outs[0]
+        out = tree.nodes[outs[0].name]
         src = out.inputs[0].links[0].from_socket
     else:
         tree.interface.new_socket(name='Image',in_out='OUTPUT',socket_type='NodeSocketColor')
@@ -215,6 +231,7 @@ class LL_OT_Edge(Operator):
         s = context.scene
         n = edge(s)
         if n:
+            n = local_tree(s).nodes[n.name]
             n.mute = not n.mute
         else:
             try:

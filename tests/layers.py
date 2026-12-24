@@ -1,12 +1,80 @@
 # Authored and designed by Dustin Hollywood, NAKID™ PICTURES, LLC and STAGES AI, LLC · © 2027
 # SPDX-License-Identifier: GPL-3.0-or-later
 import sys
+from contextlib import contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import bpy as b
 import lens_lab as lab
-from lens_lab import film,effects,nodes
+from lens_lab import bridge,film,effects,nodes
+
+
+@contextmanager
+def shared_tree(scene,other):
+    # Start every edit with two real scene users of the exact same compositor.
+    original=scene.compositing_node_group
+    other.compositing_node_group=original
+    before=nodes.describe(other)
+    groups=[(n.name,n.node_tree) for n in nodes.stack(other)]
+    yield
+    assert scene.compositing_node_group!=original
+    assert other.compositing_node_group==original
+    assert [(n.name,n.node_tree) for n in nodes.stack(other)]==groups
+    assert nodes.describe(other)==before
+
+
+def check_shared_layers(scene):
+    other=b.data.scenes.new('Shared compositor peer')
+    try:
+        linked=scene.camera.copy()
+        other.collection.objects.link(linked)
+        assert linked.data==scene.camera.data
+        assert op.make_local(part='CAMERA')=={'FINISHED'}
+        assert linked.data!=scene.camera.data
+        with shared_tree(scene,other):
+            assert op.make_local(part='FINISH')=={'FINISHED'}
+            nodes.stack(scene)[0].inputs['Contrast'].default_value=.78
+        with shared_tree(scene,other):
+            assert op.edge()=={'FINISHED'}
+        assert op.fx()=={'FINISHED'}
+        fx=nodes.stack(scene)[-1].name
+        assert nodes.stack(scene)[-2].get('ll_finish')
+        assert bridge.edge_values(scene)['linked_to_output']
+        t=scene.compositing_node_group
+        attached=lab.optics.edge(scene)
+        spare=t.nodes.new('CompositorNodeGroup')
+        spare.node_tree=attached.node_tree
+        spare['ll_finish']=1
+        assert lab.optics.edge(scene)==attached
+        t.nodes.remove(spare)
+        with shared_tree(scene,other):
+            assert op.edge()=={'FINISHED'}
+            assert bridge.edge_values(scene)['bypass']
+            assert not bridge.edge_values(other)['bypass']
+            assert bridge.edge_values(scene)['linked_to_output']
+        with shared_tree(scene,other):
+            assert op.layer(node=fx,action='TOGGLE')=={'FINISHED'}
+            assert scene.compositing_node_group.nodes[fx].mute
+        with shared_tree(scene,other):
+            assert op.layer(node=fx,action='REMOVE')=={'FINISHED'}
+            assert fx not in scene.compositing_node_group.nodes
+            assert bridge.edge_values(scene)['linked_to_output']
+        for kind,family in [('stock','CineStill'),('print','Print')]:
+            scene.ll_stock_family=family
+            layer=next(n for n in nodes.stack(scene) if n.get('ll_kind')==kind)
+            key,label,*_=next(row for row in film.ITEMS[family] if row[1]!=layer['ll_stock'])
+            scene.ll_stock=key
+            with shared_tree(scene,other):
+                assert op.stock()=={'FINISHED'}
+                replacement=scene.compositing_node_group.nodes[layer.name]
+                assert replacement['ll_stock']==label and replacement.node_tree!=layer.node_tree
+                assert len(nodes.stack(scene))==len(nodes.stack(other))
+        print('Shared compositor isolated for edge insertion and bypass, FX toggle and removal, stock and print replacement')
+    finally:
+        b.data.scenes.remove(other)
+
+
 lab.register()
 op=b.ops.lens_lab
 s=b.context.scene
@@ -75,5 +143,6 @@ try:
     op.hold(mode='SIZE')
     assert abs(s.camera.data.lens-2*focal)<.0001
     print('Framing memory verified')
+    check_shared_layers(s)
 finally:
     lab.unregister()

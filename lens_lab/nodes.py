@@ -3,7 +3,7 @@
 """Shared Blender 5 compositor graph builder. Node group inputs are native, keyable sockets."""
 from collections import defaultdict
 import bpy
-from .optics import socket,insert
+from .optics import socket,insert,local_tree
 
 class Graph:
     def __init__(self, name):
@@ -157,13 +157,15 @@ class LL_OT_Layer(bpy.types.Operator):
         n=next((n for n in stack(s) if n.name==self.node),None)
         if not n:
             return {'CANCELLED'}
+        if self.action=='REMOVE' and (not n.inputs[0].is_linked or len(n.outputs[0].links)!=1):
+            self.report({'WARNING'},'Custom wiring detected. Remove this layer from the node editor')
+            return {'CANCELLED'}
+        # A scene-local copy has its own node objects, links and sockets.
+        t=local_tree(s)
+        n=t.nodes[self.node]
         if self.action=='TOGGLE':
             n.mute=not n.mute
             return {'FINISHED'}
-        if not n.inputs[0].is_linked or len(n.outputs[0].links)!=1:
-            self.report({'WARNING'},'Custom wiring detected. Remove this layer from the node editor')
-            return {'CANCELLED'}
-        t=s.compositing_node_group
         dest=n.outputs[0].links[0].to_socket
         src=n.inputs[0].links[0].from_socket
         sub=n.node_tree

@@ -15,6 +15,73 @@ def pose(a,b):
     for i in range(4):
         for j in range(4):
             near(a[i][j],b[i][j])
+
+def shared_cameras(s,op):
+    cam=s.camera
+    peer=cam.copy()
+    s.collection.objects.link(peer)
+
+    def settings(data):
+        return lab.presets.pack(data),data.dof.focus_object,data.dof.focus_distance
+
+    def isolated(operation,**args):
+        original=peer.data=cam.data
+        before=settings(original)
+        assert operation(**args)=={'FINISHED'}
+        assert peer.data==original and cam.data!=original, operation
+        assert settings(original)==before, operation
+
+    for family,mark in (('AM',35),('CA',32)):
+        isolated(op.lens,family=family,mm=36)
+        near(cam.data.lens,36)
+        near(lab.library.reference(cam.data)['marked_mm'],mark)
+    s.ll_gate='A35'
+    isolated(op.set_gate)
+    width=lab.library.GATES[s.ll_gate][1]
+    near(cam.data.sensor_width,width*2)
+    isolated(op.squeeze,ratio=1.5)
+    near(cam.data.sensor_width,width*1.5)
+    isolated(op.target)
+    assert cam.data.dof.focus_object
+    isolated(op.target)
+    assert not cam.data.dof.focus_object
+    assert op.hold(mode='MARK')=={'FINISHED'}
+    cam.data.lens=50
+    isolated(op.hold,mode='VIEW')
+    near(cam.data.lens,36)
+    cam.data.dof.focus_distance*=2
+    isolated(op.hold,mode='SIZE')
+    near(cam.data.lens,72)
+    print('Shared camera isolation for mount, gate, squeeze, target, release and both framing matches. Off-mark focal and tie resolved')
+
+    s.frame_set(101)
+    cam.data.sensor_fit='VERTICAL'
+    cam.data.sensor_height=14
+    cam.data.keyframe_insert(data_path='lens')
+    isolated(op.key,mode='LENS')
+    anim=cam.data.animation_data
+    assert anim.action!=peer.data.animation_data.action
+
+    # Even independent camera data may point at the exact same action and slot.
+    peer.data.animation_data.action=anim.action
+    peer.data.animation_data.action_slot=anim.action_slot
+    s.frame_set(108)
+    assert op.squeeze(ratio=1.33)=={'FINISHED'}
+    cam.data.sensor_height=22
+    assert op.key(mode='LENS')=={'FINISHED'}
+    assert anim.action!=peer.data.animation_data.action
+    fit_keyed=cam.data.bl_rna.properties['sensor_fit'].is_animatable
+    for frame,h,ratio,fit in ((101,14,1.5,'VERTICAL'),(108,22,1.33,'HORIZONTAL')):
+        s.frame_set(frame)
+        near(cam.data.sensor_height,h)
+        near(cam.data['ll_squeeze'],ratio)
+        near(cam.data.sensor_width/cam.data['ll_squeeze'],width)
+        if fit_keyed:
+            assert cam.data.sensor_fit==fit
+        near(peer.data.sensor_height,14)
+        near(peer.data['ll_squeeze'],1.5)
+    print('Shared lens actions isolated. Vertical gate and squeeze scrubbed at both marks. Fit animatable',fit_keyed)
+
 def run():
     s=b.context.scene
     print('Runtime', b.app.version_string)
@@ -78,7 +145,10 @@ def run():
         assert credit in Path(label).read_text(encoding='utf-8')
         op.lens(family='CLEAN',mm=24)
         rig.data.dof.focus_distance=45
+        peer=rig.copy()
+        s.collection.objects.link(peer)
         assert op.load_glass(filepath=label)=={'FINISHED'}
+        assert peer.data!=rig.data and peer.data.lens==24
         assert rig.data['ll_family']=='SCOPE'
         near(rig.data.lens,50)
         near(rig.data.dof.focus_distance,45)
@@ -153,6 +223,7 @@ def run():
     near(w/h,1.5*1920/804)
     near(h,14)
     print('Empty scene, vertical fit and non-square pixels')
+    shared_cameras(s,op)
 lab.register()
 try:
     run()

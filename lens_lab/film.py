@@ -5,6 +5,7 @@ from pathlib import Path
 import bpy
 from bpy_extras.io_utils import ExportHelper
 from .nodes import Graph,append_group,stack,controls
+from .optics import local_tree
 from .stocks import SOURCES,FIELDS,STOCKS,CATEGORIES,ITEMS,MATRICES,response
 
 LIMITS=((.45,1.8),(0,2),(-.4,.4),(-.3,.3),(0,.6),(0,.025),(0,.15),(0,.3))
@@ -92,13 +93,11 @@ class LL_OT_Stock(bpy.types.Operator):
         kind='print' if s.ll_stock_family=='Print' else 'stock'
         prev=next((n for n in stack(s) if n.get('ll_kind')==kind),None)
         if prev:
-            t=prev.id_data
-            if t.library or t.users>1+int(t.use_fake_user):
-                self.report({'ERROR'},'Use a local single-user compositor for this scene first')
-                return {'CANCELLED'}
             if any(i.is_linked for i in list(prev.inputs)[1:]):
                 self.report({'ERROR'},'Preserve hand-wired inputs by changing this group in the node editor')
                 return {'CANCELLED'}
+            name=prev.name
+            prev=local_tree(s).nodes[name]
             sub=prev.node_tree
             prev.node_tree=film_group(row)
             prev.mute=False

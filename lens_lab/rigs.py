@@ -6,6 +6,7 @@ import bpy
 from mathutils import Matrix, Vector
 from bpy.props import EnumProperty
 from bpy.types import Operator
+from .library import local_camera
 
 RIGS = [('DOLLY', 'Dolly', 'Travel along the optical axis, truck and pedestal'),
         ('ORBIT', 'Orbit', 'Orbit the focal plane and change radius'),
@@ -136,7 +137,7 @@ class LL_OT_Target(Operator):
 
     def execute(self, context):
         cam = context.scene.camera
-        dof = cam.data.dof
+        dof = local_camera(cam).dof
         deps = context.evaluated_depsgraph_get()
         ev = cam.evaluated_get(deps)
         if dof.focus_object:
@@ -154,6 +155,17 @@ class LL_OT_Target(Operator):
         return {'FINISHED'}
 
 
+def local_action(data):
+    """Copy shared animation before writing keys, retaining the active slot."""
+    anim = data.animation_data
+    action = anim and anim.action
+    if action and (action.library or action.users > 1 + int(action.use_fake_user)):
+        slot = anim.action_slot
+        anim.action = action.copy()
+        if slot:
+            anim.action_slot = anim.action.slots[slot.identifier]
+
+
 class LL_OT_Key(Operator):
     bl_idname = 'lens_lab.key'
     bl_label = 'Insert keyframes'
@@ -168,11 +180,22 @@ class LL_OT_Key(Operator):
             if not rig:
                 return {'CANCELLED'}
             for ob in rig[2:]:
+                local_action(ob)
                 for key in ('location','rotation_euler'):
                     ob.keyframe_insert(data_path=key, group='Lens Lab')
         else:
-            for key in ('lens','sensor_width','shift_x','shift_y','dof.aperture_fstop','dof.aperture_ratio','dof.aperture_rotation'):
-                cam.data.keyframe_insert(data_path=key, group='Lens Lab')
-            if not cam.data.dof.focus_object:
-                cam.data.keyframe_insert(data_path='dof.focus_distance', group='Lens Lab')
+            data = local_camera(cam)
+            local_action(data)
+            keys = ['lens','sensor_width','sensor_height','shift_x','shift_y',
+                    'dof.aperture_fstop','dof.aperture_ratio','dof.aperture_rotation']
+            if data.bl_rna.properties['sensor_fit'].is_animatable:
+                keys.append('sensor_fit')
+            if type(data.get('ll_squeeze')) in (float, int):
+                # Older kit values can be integer ID properties. Allow fractional keys.
+                data['ll_squeeze'] = float(data['ll_squeeze'])
+                keys.append('["ll_squeeze"]')
+            if not data.dof.focus_object:
+                keys.append('dof.focus_distance')
+            for key in keys:
+                data.keyframe_insert(data_path=key, group='Lens Lab')
         return {'FINISHED'}

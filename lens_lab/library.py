@@ -12,6 +12,16 @@ GATES=_data['gates']
 GATE_ITEMS=[('KIT','Lens default','Use the reference gate suggested for each family'),
             ('HERE','Keep current','Keep the current physical width across lens changes')]
 GATE_ITEMS.extend((k,r[0],f'{r[1]} × {r[2]} mm active area') for k,r in GATES.items())
+
+
+def local_camera(ob):
+    """Keep operator edits on this camera even after a linked duplicate."""
+    data = ob.data
+    if data.library or data.users > 1 + int(data.use_fake_user):
+        ob.data = data.copy()
+    return ob.data
+
+
 def select_gate(cam,setting,width):
     if setting in GATES:
         _,width,height,_=GATES[setting]
@@ -47,7 +57,7 @@ class LL_OT_Gate(bpy.types.Operator):
     bl_options={'UNDO'}
     def execute(self,context):
         s=context.scene
-        c=s.camera.data
+        c=local_camera(s.camera)
         key=c.get('ll_family')
         base=GLASS[key]['width'] if key in GLASS else (24.9 if key in ('SCOPE','EDGE') else 36)
         c.sensor_width=select_gate(c,s.ll_gate,base)*c.get('ll_squeeze',1)

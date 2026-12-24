@@ -8,7 +8,7 @@ import bpy
 from bpy_extras.io_utils import ExportHelper, ImportHelper
 from bpy.props import StringProperty
 from .optics import KITS
-from .library import GATES
+from .library import GATES, local_camera
 
 SCHEMA = 'lens-lab/preset/1'
 ATTRS = ('lens','sensor_width','sensor_height')
@@ -40,13 +40,11 @@ def unpack(ob,x):
     gate=x.get('gate','KIT')
     if type(mark) not in (float,int) or not 0<mark<=1e6 or gate not in ('KIT',*GATES):
         raise ValueError('Invalid reference lens')
-    if ob.data.users>1:
-        ob.data=ob.data.copy()
-    cam=ob.data
+    cam=local_camera(ob)
     cam['ll_mark']=float(mark)
     cam['ll_gate']=gate
     cam['ll_family']=x['family']
-    cam['ll_squeeze']=x['squeeze']
+    cam['ll_squeeze']=float(x['squeeze'])
     cam.sensor_fit=x['fit']
     cam.dof.use_dof=x['use_dof']
     for k in ATTRS:

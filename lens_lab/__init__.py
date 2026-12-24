@@ -23,6 +23,25 @@ class LL_OT_View(Operator):
         return {'FINISHED'}
 
 
+class LL_OT_Local(Operator):
+    bl_idname='lens_lab.make_local'
+    bl_label='Make settings independent'
+    bl_description='Keep direct slider edits on this camera or on this scene finish'
+    bl_options={'UNDO'}
+    part: EnumProperty(items=[('CAMERA','Camera data',''),('FINISH','Scene compositor','')])
+
+    def execute(self,context):
+        scene=context.scene
+        if self.part=='CAMERA':
+            if not scene.camera or not scene.camera.is_editable:
+                self.report({'WARNING'},'Select an editable camera or create a new rig')
+                return {'CANCELLED'}
+            rigs.local_action(library.local_camera(scene.camera))
+        else:
+            optics.local_tree(scene)
+        return {'FINISHED'}
+
+
 def movement_buttons(layout):
     row = layout.row(align=True)
     for key,label,_ in rigs.RIGS:
@@ -40,18 +59,14 @@ def draw_lens(l,s,c,family):
     d=c.dof
     active=optics.KITS.get(c.get('ll_family'),('Custom',))[0]
     col=l.column(align=True)
+    col.label(text=active,icon='CAMERA_DATA')
     row=col.row()
-    row.label(text=active,icon='CAMERA_DATA')
-    row.alignment='EXPAND'
-    sub=row.row()
-    sub.alignment='RIGHT'
-    sub.label(text=f'{c.lens:g} mm  /  f{d.aperture_fstop:.1f}' if d.use_dof else f'{c.lens:g} mm  /  Deep')
-    row=col.row()
-    row.label(text=f'{a:.1f}° H    {b:.1f}° V')
+    row.label(text=f'{c.lens:g} mm  /  f{d.aperture_fstop:.1f}' if d.use_dof else f'{c.lens:g} mm  /  Deep')
     sub=row.row()
     sub.alignment='RIGHT'
     sub.label(text=f'{s.render.fps/s.render.fps_base:.3f}'.rstrip('0').rstrip('.')+' fps')
-    l.separator(factor=0.55)
+    col.label(text=f'{a:.1f}° horizontal    {b:.1f}° vertical')
+    l.separator(factor=0.35)
     group=l.column(align=True)
     group.prop(s,'ll_family',text='Kit')
     lenses=optics.FOCALS[family]
@@ -81,8 +96,6 @@ def draw_lens(l,s,c,family):
     row=col.row(align=True)
     row.prop(c,'shift_x',text='Shift X')
     row.prop(c,'shift_y',text='Y')
-    if c.users > 1:
-        l.label(text='Camera data is shared',icon='INFO')
     if family=='EDGE':
         l.label(text='Finish in Edge falloff below',icon='INFO')
 
@@ -183,6 +196,12 @@ class LL_PT_Desk(Panel):
             return
         if context.space_data.use_local_camera and context.space_data.camera!=ob:
             l.label(text='View uses another camera',icon='INFO')
+        if ob.data.library or ob.data.users>1+int(ob.data.use_fake_user):
+            l.label(text='Linked lens controls',icon='INFO')
+            l.operator('lens_lab.make_local',text='Separate camera data',icon='UNLINKED').part='CAMERA'
+        if optics.shared_tree(s.compositing_node_group):
+            l.label(text='Shared finish controls',icon='INFO')
+            l.operator('lens_lab.make_local',text='Separate scene finish',icon='UNLINKED').part='FINISH'
         draw_lens(l,s,ob.data,s.ll_family)
         b=panel(l,'gate','Format & sources','CAMERA_DATA',True)
         if b: library.draw_gate(b,s,ob.data)
@@ -223,7 +242,7 @@ class LL_PT_Desk(Panel):
             b.label(text='Independent simulations')
 
 
-CLASSES=(framing.LL_OT_Hold,nodes.LL_OT_Layer,film.LL_OT_Stock,film.LL_OT_Lut,effects.LL_OT_Fx,
+CLASSES=(LL_OT_Local,framing.LL_OT_Hold,nodes.LL_OT_Layer,film.LL_OT_Stock,film.LL_OT_Lut,effects.LL_OT_Fx,
          rigs.LL_OT_Rig,rigs.LL_OT_Previous,rigs.LL_OT_Target,rigs.LL_OT_Key,
          optics.LL_OT_Lens,optics.LL_OT_Squeeze,optics.LL_OT_Edge,bridge.LL_OT_Export,
          library.LL_OT_Gate,presets.LL_OT_Save,presets.LL_OT_Load,LL_OT_View,LL_PT_Desk)

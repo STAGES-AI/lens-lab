@@ -35,4 +35,3 @@ try:
     print('Search entries applied:', length)
 finally:
     lab.unregister()
-

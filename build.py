@@ -11,8 +11,9 @@ def build():
     target=ROOT/(manifest['id']+'-'+manifest['version']+'.zip')
     with zipfile.ZipFile(target,'w') as archive:
         files=[p for p in EXT.iterdir() if p.is_file() and p.suffix in ('.py','.toml','.json')]
-        for src in sorted(files+[ROOT/k for k in ('LICENSE','CONTRIBUTING.md','RESEARCH.md','README.md')]):
-            info=zipfile.ZipInfo(src.name)
+        for src in sorted(files+[ROOT/k for k in ('LICENSE','CONTRIBUTING.md','RESEARCH.md','MANUAL.md')]):
+            # The offline guide occupies the README slot inside the extension.
+            info=zipfile.ZipInfo('README.md' if src.name=='MANUAL.md' else src.name)
             info.external_attr=0o100644<<16
             data=src.read_bytes()
             if src.suffix=='.md':

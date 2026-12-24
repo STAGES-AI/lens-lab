@@ -1,0 +1,10 @@
+# Authored and designed by Dustin Hollywood, NAKID™ PICTURES, LLC and STAGES AI, LLC · © 2027
+.venv/
+*.zip
+evidence/
+__pycache__/
+*.py[cod]
+*.blend*
+.DS_Store
+tests/panel.py
+tests/inspect_api.py

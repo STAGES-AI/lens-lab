@@ -4,7 +4,7 @@
 
 **Free for Blender 5.2+**  ·  **v1.2.0**  ·  Runs offline  ·  GPL-3.0-or-later
 
-[**Download the extension**](https://github.com/STAGES-AI/lens-lab/releases)  ·  [Full catalog](docs/CATALOG.md)  ·  [First shot](#first-shot)  ·  [Camera manual](MANUAL.md)  ·  [Post workflows](docs/POST.md)  ·  [Support](#the-studios)
+[**Download the Blender ZIP**](https://github.com/STAGES-AI/lens-lab/releases/download/v1.2.0/lens_lab-1.2.0.zip)  ·  [**Visual install guide**](docs/INSTALL.md)  ·  [Full catalog](docs/CATALOG.md)  ·  [First shot](#first-shot)  ·  [Camera manual](MANUAL.md)  ·  [Post workflows](docs/POST.md)  ·  [Support](#the-studios)
 
 Hold a face the same size while the room stretches behind it. Let the corners of a 32 mm frame fall out of focus. Carry that same camera move into post.
 
@@ -48,15 +48,36 @@ Watch the white light on the right. As each wipe crosses the sculpture, the meta
 
 The stills follow the move in order. Only the last treatment adds **Blue streak**. [Rebuild these looks and try three camera setups →](docs/RECIPES.md)
 
+## Install in Blender
+
+[![Install from Disk in three steps. Open Edit and Preferences, select Add-ons, click the top-right down arrow and select lens_lab-1.2.0.zip.](docs/media/install-path.svg)](docs/INSTALL.md)
+
+[**Follow the illustrated guide →**](docs/INSTALL.md) · [Download the ZIP](https://github.com/STAGES-AI/lens-lab/releases/download/v1.2.0/lens_lab-1.2.0.zip)
+
 ## First shot
 
 1. Get **`lens_lab-1.2.0.zip`** from [Releases](https://github.com/STAGES-AI/lens-lab/releases). Keep it zipped. If you have a GitHub source archive instead, [build the installer](CONTRIBUTING.md).
-2. In Blender open **Edit → Preferences → Get Extensions → menu → Install from Disk**. Choose the ZIP and enable **STAGES Lens Lab**.
+2. In Blender open **Edit → Preferences → Add-ons → ⌄ → Install from Disk**. Choose the ZIP and enable **STAGES Lens Lab**.
 3. In the **3D Viewport** press **N → Lens Lab**. Center a subject in a perspective camera. Under **Focus & iris**, enable **Depth of field** and set **Target** to your subject. Choose **Camera rig → Orbit**.
 4. Choose **Spherical → 50 mm**. Set **Arc** to **0°** on frame 1 and press **Key move**. On frame 49 set **Arc** to **24°** and press **Key move** again. Scrub the two marks. At 24 fps they’re two seconds apart.
 5. In **Film stocks & print** select **Motion picture → Eastman Double-X · 5222** and apply the stock. Render with compositing enabled to see the monochrome finish. Bypass the layer to compare.
 
+### One position, two lenses
+
+We held the orbit at frame 47 and switched lenses in the sidebar. Watch the space around the brass ring. The **32** engraved on the barrel belongs to the object in the scene. The camera settings are on the right.
+
+| Spherical · 85 mm · 23.9° | Anamorphic · 50 mm · 1.5× · 41.0° |
+|---|---|
+| [![Blender rendered viewport with an 85 mm spherical lens on the Orbit rig](docs/media/orbit-85.webp)](docs/media/orbit-85.webp) | [![Same Blender scene with a 50 mm anamorphic lens and 1.5× squeeze](docs/media/scope-50.webp)](docs/media/scope-50.webp) |
+
+Open either screenshot at full size. [See how to enable Lens Lab and try this comparison](docs/INSTALL.md).
+
+<details>
+<summary>Earlier panel view with camera handoff controls</summary>
+
 ![Inside Blender, the Lens Lab sidebar shows a 75 mm lens, a 2× squeeze and the camera handoff controls](docs/media/blender.webp)
+
+</details>
 
 ## Inside the kit
 

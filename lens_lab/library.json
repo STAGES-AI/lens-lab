@@ -1704,6 +1704,860 @@
      2
     ]
    ]
+  },
+  "SGH": {
+   "name": "SIGMA FF High Speed Prime",
+   "source": "https://www.sigma-global.com/en/cine-lenses/download/SIGMA%20CINE%20spec%20sheet_EN_2023.pdf#page=2",
+   "width": 36,
+   "squeeze": 1,
+   "blades": 9,
+   "data": [
+    [
+     14,
+     2,
+     0.27
+    ],
+    [
+     20,
+     1.5,
+     0.28
+    ],
+    [
+     24,
+     1.5,
+     0.25
+    ],
+    [
+     28,
+     1.5,
+     0.28
+    ],
+    [
+     35,
+     1.5,
+     0.3
+    ],
+    [
+     40,
+     1.5,
+     0.4
+    ],
+    [
+     50,
+     1.5,
+     0.4
+    ],
+    [
+     65,
+     1.5,
+     0.65
+    ],
+    [
+     85,
+     1.5,
+     0.85
+    ],
+    [
+     105,
+     1.5,
+     1
+    ],
+    [
+     135,
+     2,
+     0.88
+    ]
+   ]
+  },
+  "SGC": {
+   "name": "SIGMA FF Classic Prime",
+   "source": "https://www.sigma-global.com/en/cine-lenses/download/SIGMA%20CINE%20spec%20sheet_EN_2023.pdf#page=3",
+   "width": 36,
+   "squeeze": 1,
+   "blades": 9,
+   "data": [
+    [
+     14,
+     3.2,
+     0.27
+    ],
+    [
+     20,
+     2.5,
+     0.28
+    ],
+    [
+     24,
+     2.5,
+     0.25
+    ],
+    [
+     28,
+     2.5,
+     0.28
+    ],
+    [
+     35,
+     2.5,
+     0.3
+    ],
+    [
+     40,
+     2.5,
+     0.4
+    ],
+    [
+     50,
+     2.5,
+     0.4
+    ],
+    [
+     65,
+     2.5,
+     0.65
+    ],
+    [
+     85,
+     2.5,
+     0.85
+    ],
+    [
+     105,
+     2.5,
+     1
+    ],
+    [
+     135,
+     3.2,
+     0.88
+    ]
+   ]
+  },
+  "SGZ": {
+   "name": "SIGMA FF Zoom",
+   "source": "https://www.sigma-global.com/en/cine-lenses/download/SIGMA%20CINE%20spec%20sheet_EN_2023.pdf#page=1",
+   "width": 36,
+   "squeeze": 1,
+   "blades": 9,
+   "data": [
+    [
+     24,
+     2.2,
+     0.28,
+     35
+    ]
+   ]
+  },
+  "SGS": {
+   "name": "SIGMA High Speed Zoom",
+   "source": "https://www.sigma-global.com/en/cine-lenses/download/SIGMA%20CINE%20spec%20sheet_EN_2023.pdf#page=1",
+   "width": 24.89,
+   "squeeze": 1,
+   "blades": 9,
+   "data": [
+    [
+     18,
+     2,
+     0.28,
+     35
+    ],
+    [
+     50,
+     2,
+     0.95,
+     100
+    ]
+   ]
+  },
+  "CNE": {
+   "name": "Canon CN-E Cinema Prime",
+   "source": "https://downloads.canon.com/nw/camera/downloads/brochures/cinema/cinema-lenses/cinema-prime-lenses-series-product-brochure.pdf#page=2",
+   "width": 36,
+   "squeeze": 1,
+   "blades": 11,
+   "data": [
+    [
+     14,
+     3.1,
+     0.2
+    ],
+    [
+     20,
+     1.5,
+     0.3
+    ],
+    [
+     24,
+     1.5,
+     0.3
+    ],
+    [
+     35,
+     1.5,
+     0.3
+    ],
+    [
+     50,
+     1.3,
+     0.45
+    ],
+    [
+     85,
+     1.3,
+     0.95
+    ],
+    [
+     135,
+     2.2,
+     1
+    ]
+   ]
+  },
+  "CNS": {
+   "name": "Canon Sumire Prime",
+   "source": "https://downloads.canon.com/nw/camera/downloads/brochures/cinema/cinema-lenses/sumire-prime-film-and-digital-times-report.pdf#page=3",
+   "width": 36,
+   "squeeze": 1,
+   "blades": 11,
+   "data": [
+    [
+     14,
+     3.1,
+     0.2
+    ],
+    [
+     20,
+     1.5,
+     0.3
+    ],
+    [
+     24,
+     1.5,
+     0.3
+    ],
+    [
+     35,
+     1.5,
+     0.3
+    ],
+    [
+     50,
+     1.3,
+     0.45
+    ],
+    [
+     85,
+     1.3,
+     0.95
+    ],
+    [
+     135,
+     2.2,
+     1
+    ]
+   ]
+  },
+  "LHI": {
+   "name": "Leitz HUGO Series I",
+   "source": "https://www.leitz-cine.com/product/hugo",
+   "width": 36,
+   "squeeze": 1,
+   "blades": 11,
+   "data": [
+    [
+     18,
+     1.5,
+     0.22
+    ],
+    [
+     21,
+     1.5,
+     0.3
+    ],
+    [
+     24,
+     1.5,
+     0.3
+    ],
+    [
+     28,
+     1.5,
+     0.35
+    ],
+    [
+     35,
+     1.5,
+     0.36
+    ],
+    [
+     40,
+     1.5,
+     0.36
+    ],
+    [
+     50,
+     1.5,
+     0.5
+    ],
+    [
+     75,
+     1.5,
+     0.75
+    ],
+    [
+     90,
+     1.5,
+     0.85
+    ],
+    [
+     135,
+     1.9,
+     1
+    ]
+   ]
+  },
+  "LHII": {
+   "name": "Leitz HUGO Series II",
+   "source": "https://www.leitz-cine.com/product/hugo",
+   "width": 36,
+   "squeeze": 1,
+   "blades": 11,
+   "data": [
+    [
+     66,
+     2.1,
+     0.6
+    ],
+    [
+     75,
+     2.1,
+     0.75
+    ],
+    [
+     90,
+     2.1,
+     0.85
+    ]
+   ]
+  },
+  "LHN": {
+   "name": "Leitz HUGO 50-N",
+   "source": "https://www.leitz-cine.com/product/hugo",
+   "width": 36,
+   "squeeze": 1,
+   "blades": 11,
+   "data": [
+    [
+     50,
+     1,
+     0.5
+    ]
+   ]
+  },
+  "LPR": {
+   "name": "Leitz PRIME",
+   "source": "https://www.leitz-cine.com/product/leitz-prime",
+   "width": 36,
+   "squeeze": 1,
+   "blades": 15,
+   "data": [
+    [
+     18,
+     1.8,
+     0.35
+    ],
+    [
+     21,
+     1.8,
+     0.55
+    ],
+    [
+     25,
+     1.8,
+     0.55
+    ],
+    [
+     29,
+     1.8,
+     0.35
+    ],
+    [
+     35,
+     1.8,
+     0.45
+    ],
+    [
+     40,
+     1.8,
+     0.35
+    ],
+    [
+     50,
+     1.8,
+     0.47
+    ],
+    [
+     65,
+     1.8,
+     0.65
+    ],
+    [
+     75,
+     1.8,
+     0.75
+    ],
+    [
+     100,
+     1.8,
+     1.2
+    ],
+    [
+     135,
+     1.8,
+     1.2
+    ],
+    [
+     180,
+     2,
+     1.5
+    ]
+   ]
+  },
+  "LHK": {
+   "name": "Leitz HEKTOR",
+   "source": "https://www.leitz-cine.com/product/hektor",
+   "width": 36,
+   "squeeze": 1,
+   "blades": 9,
+   "data": [
+    [
+     18,
+     2.1,
+     0.22
+    ],
+    [
+     25,
+     2.1,
+     0.3
+    ],
+    [
+     35,
+     2.1,
+     0.35
+    ],
+    [
+     50,
+     2.1,
+     0.5
+    ],
+    [
+     73,
+     2.1,
+     0.75
+    ],
+    [
+     100,
+     2.1,
+     0.85
+    ]
+   ]
+  },
+  "LE1": {
+   "name": "Leitz ELSIE 15-blade",
+   "source": "https://www.leitz-cine.com/product/elsie",
+   "width": 36,
+   "squeeze": 1,
+   "blades": 15,
+   "data": [
+    [
+     15,
+     2.1,
+     0.35
+    ],
+    [
+     18,
+     2.1,
+     0.35
+    ],
+    [
+     21,
+     2.1,
+     0.35
+    ],
+    [
+     25,
+     2.1,
+     0.35
+    ],
+    [
+     29,
+     2.1,
+     0.35
+    ],
+    [
+     35,
+     2.1,
+     0.35
+    ],
+    [
+     40,
+     2.1,
+     0.35
+    ],
+    [
+     50,
+     2.1,
+     0.5
+    ],
+    [
+     65,
+     2.1,
+     0.65
+    ],
+    [
+     125,
+     2.1,
+     1.25
+    ],
+    [
+     150,
+     2.1,
+     1.5
+    ]
+   ]
+  },
+  "LE2": {
+   "name": "Leitz ELSIE 13-blade",
+   "source": "https://www.leitz-cine.com/product/elsie",
+   "width": 36,
+   "squeeze": 1,
+   "blades": 13,
+   "data": [
+    [
+     75,
+     2.1,
+     0.75
+    ],
+    [
+     100,
+     2.1,
+     0.85
+    ]
+   ]
+  },
+  "ZUP": {
+   "name": "ARRI / ZEISS Ultra Prime",
+   "source": "https://www.zeiss.com/photonics-and-optics/en/cinematography/lenses/ultra-prime-lenses.html",
+   "width": 24.89,
+   "squeeze": 1,
+   "blades": 0,
+   "data": [
+    [
+     8,
+     2.8,
+     0.35
+    ],
+    [
+     10,
+     2.1,
+     0.35
+    ],
+    [
+     12,
+     2,
+     0.3
+    ],
+    [
+     14,
+     1.9,
+     0.22
+    ],
+    [
+     16,
+     1.9,
+     0.25
+    ],
+    [
+     20,
+     1.9,
+     0.28
+    ],
+    [
+     24,
+     1.9,
+     0.3
+    ],
+    [
+     28,
+     1.9,
+     0.28
+    ],
+    [
+     32,
+     1.9,
+     0.35
+    ],
+    [
+     40,
+     1.9,
+     0.38
+    ],
+    [
+     50,
+     1.9,
+     0.6
+    ],
+    [
+     65,
+     1.9,
+     0.65
+    ],
+    [
+     85,
+     1.9,
+     0.9
+    ],
+    [
+     100,
+     1.9,
+     1
+    ],
+    [
+     135,
+     1.9,
+     1.5
+    ],
+    [
+     180,
+     1.9,
+     2.6
+    ]
+   ]
+  },
+  "DZ2": {
+   "name": "DZOFILM Vespid Prime II",
+   "source": "https://dzofilm.com/en/lens/prime/vespid-prime2",
+   "width": 36,
+   "squeeze": 1,
+   "blades": 10,
+   "data": [
+    [
+     18,
+     1.9,
+     0.25
+    ],
+    [
+     24,
+     1.9,
+     0.3
+    ],
+    [
+     35,
+     1.9,
+     0.3
+    ],
+    [
+     50,
+     1.9,
+     0.5
+    ],
+    [
+     85,
+     1.9,
+     0.74
+    ],
+    [
+     105,
+     1.9,
+     0.9
+    ]
+   ]
+  },
+  "DZV": {
+   "name": "DZOFILM Vespid Prime",
+   "source": "https://dzofilm.com/en/lens/prime/vespid-prime",
+   "width": 36,
+   "squeeze": 1,
+   "blades": 0,
+   "data": [
+    [
+     12,
+     2.8,
+     0.2
+    ],
+    [
+     16,
+     2.8,
+     0.25
+    ],
+    [
+     21,
+     2.1,
+     0.28
+    ],
+    [
+     25,
+     2.1,
+     0.3
+    ],
+    [
+     35,
+     2.1,
+     0.3
+    ],
+    [
+     40,
+     2.1,
+     0.3
+    ],
+    [
+     50,
+     2.1,
+     0.46
+    ],
+    [
+     75,
+     2.1,
+     0.6
+    ],
+    [
+     90,
+     2.8,
+     0.258
+    ],
+    [
+     100,
+     2.1,
+     0.7
+    ],
+    [
+     125,
+     2.1,
+     0.79
+    ]
+   ]
+  },
+  "DZP": {
+   "name": "DZOFILM Pavo 2× 16-blade",
+   "source": "https://dzofilm.com/en/lens/anamorphic/pavo",
+   "width": 24.89,
+   "squeeze": 2,
+   "blades": 16,
+   "data": [
+    [
+     32,
+     2.1,
+     0.4
+    ],
+    [
+     40,
+     2.1,
+     0.45
+    ],
+    [
+     55,
+     2.1,
+     0.6
+    ],
+    [
+     65,
+     2.8,
+     0.366
+    ],
+    [
+     75,
+     2.1,
+     0.84
+    ],
+    [
+     100,
+     2.4,
+     0.95
+    ],
+    [
+     135,
+     2.5,
+     0.99
+    ],
+    [
+     180,
+     2.8,
+     1.04
+    ]
+   ]
+  },
+  "DZ28": {
+   "name": "DZOFILM Pavo 2× 14-blade",
+   "source": "https://dzofilm.com/en/lens/anamorphic/pavo",
+   "width": 24.89,
+   "squeeze": 2,
+   "blades": 14,
+   "data": [
+    [
+     28,
+     2.1,
+     0.4
+    ]
+   ]
+  },
+  "DZA": {
+   "name": "DZOFILM Arles Prime",
+   "source": "https://dzofilm.com/en/lens/prime/arles-prime",
+   "width": 36,
+   "squeeze": 1,
+   "blades": 16,
+   "data": [
+    [
+     14,
+     1.9,
+     0.28
+    ],
+    [
+     21,
+     1.4,
+     0.33
+    ],
+    [
+     25,
+     1.4,
+     0.35
+    ],
+    [
+     35,
+     1.4,
+     0.35
+    ],
+    [
+     40,
+     1.4,
+     0.4
+    ],
+    [
+     50,
+     1.4,
+     0.5
+    ],
+    [
+     75,
+     1.4,
+     0.75
+    ],
+    [
+     100,
+     1.4,
+     0.9
+    ],
+    [
+     135,
+     1.8,
+     0.98
+    ],
+    [
+     180,
+     2.4,
+     1.07
+    ]
+   ]
   }
  },
  "gates": {
@@ -1766,6 +2620,360 @@
    30.7,
    15.8,
    "https://docs.red.com/955-0116/REV_W/PDF/955-0116_v6.3%20REV-W%20%20%20RED%20PS%2C%20WEAPON-SCARLET-W%20Operation%20Guide.pdf#page=199"
+  ],
+  "A65": [
+   "ARRI ALEXA 65",
+   54.12,
+   25.58,
+   "https://www.arri.com/resource/blob/212162/99e14a680bd1169f68e7ae204eabca05/alexa-10-years-fdt-special-edition-data.pdf#page=82"
+  ],
+  "AMIRA": [
+   "ARRI AMIRA Live",
+   26.4,
+   14.85,
+   "https://www.arri.com/resource/blob/264226/2c5a89b615c4c01f499fe81aee4b971e/technical-data-sheet-amira-live-data.pdf#page=2"
+  ],
+  "ALFOG": [
+   "ARRI ALEXA LF Open Gate",
+   36.7,
+   25.54,
+   "https://www.arri.com/resource/blob/42690/ccb47e7386f7e1f9161a885bf42781a0/arri-alexa-lf-user-manual-sup-4-0-data.pdf#page=149"
+  ],
+  "ALF169": [
+   "ARRI ALEXA LF 16:9",
+   31.68,
+   17.82,
+   "https://www.arri.com/resource/blob/42690/ccb47e7386f7e1f9161a885bf42781a0/arri-alexa-lf-user-manual-sup-4-0-data.pdf#page=149"
+  ],
+  "ALF239": [
+   "ARRI ALEXA LF 2.39:1",
+   36.7,
+   15.31,
+   "https://www.arri.com/resource/blob/42690/ccb47e7386f7e1f9161a885bf42781a0/arri-alexa-lf-user-manual-sup-4-0-data.pdf#page=149"
+  ],
+  "A3521": [
+   "ARRI ALEXA 35 4K 2:1",
+   24.88,
+   12.44,
+   "https://www.arri.com/resource/blob/296424/812bdde50a7339a6748441a2983a90c9/alexa-35-recording-format-poster-data.pdf#page=1"
+  ],
+  "A3546": [
+   "ARRI ALEXA 35 4.6K 16:9",
+   27.99,
+   15.75,
+   "https://www.arri.com/resource/blob/296424/812bdde50a7339a6748441a2983a90c9/alexa-35-recording-format-poster-data.pdf#page=1"
+  ],
+  "A3538": [
+   "ARRI ALEXA 35 3.8K 16:9",
+   23.33,
+   13.12,
+   "https://www.arri.com/resource/blob/296424/812bdde50a7339a6748441a2983a90c9/alexa-35-recording-format-poster-data.pdf#page=1"
+  ],
+  "A3540": [
+   "ARRI ALEXA 35 4K 16:9",
+   24.88,
+   14,
+   "https://www.arri.com/resource/blob/296424/812bdde50a7339a6748441a2983a90c9/alexa-35-recording-format-poster-data.pdf#page=1"
+  ],
+  "A3533": [
+   "ARRI ALEXA 35 3.3K 6:5",
+   20.22,
+   16.95,
+   "https://www.arri.com/resource/blob/296424/812bdde50a7339a6748441a2983a90c9/alexa-35-recording-format-poster-data.pdf#page=1"
+  ],
+  "A3530": [
+   "ARRI ALEXA 35 3K 1:1",
+   18.66,
+   18.66,
+   "https://www.arri.com/resource/blob/296424/812bdde50a7339a6748441a2983a90c9/alexa-35-recording-format-poster-data.pdf#page=1"
+  ],
+  "A3527": [
+   "ARRI ALEXA 35 2.7K 8:9",
+   16.66,
+   18.75,
+   "https://www.arri.com/resource/blob/296424/812bdde50a7339a6748441a2983a90c9/alexa-35-recording-format-poster-data.pdf#page=1"
+  ],
+  "A3516": [
+   "ARRI ALEXA 35 2K S16",
+   12.44,
+   7,
+   "https://www.arri.com/resource/blob/296424/812bdde50a7339a6748441a2983a90c9/alexa-35-recording-format-poster-data.pdf#page=1"
+  ],
+  "BP4": [
+   "BMD Pocket Cinema 4K",
+   18.96,
+   10,
+   "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs/W-CIN-12"
+  ],
+  "BP6P": [
+   "BMD Pocket Cinema 6K Pro",
+   23.1,
+   12.99,
+   "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs/W-CIN-18"
+  ],
+  "BP6G": [
+   "BMD Pocket Cinema 6K G2",
+   23.1,
+   12.99,
+   "https://www.blackmagicdesign.com/sg/store/blackmagic-cameras/digital-film-cameras/W-CIN-19"
+  ],
+  "BMS4": [
+   "BMD Micro Studio 4K G2",
+   17.78,
+   10,
+   "https://www.blackmagicdesign.com/developer/products/camera/techspecs/W-URSA-40"
+  ],
+  "BUM4": [
+   "BMD URSA Mini Pro 4.6K G2",
+   25.34,
+   14.25,
+   "https://www.blackmagicdesign.com/products/blackmagicursaminipro/techspecs/W-URSA-25"
+  ],
+  "BUM12": [
+   "BMD URSA Mini Pro 12K OLPF",
+   27.03,
+   14.25,
+   "https://www.blackmagicdesign.com/au/products/blackmagicursaminipro/techspecs/W-URSA-23"
+  ],
+  "BPX6": [
+   "BMD PYXIS 6K",
+   36,
+   24,
+   "https://www.blackmagicdesign.com/my/products/blackmagicpyxis/techspecs/W-BOX-06"
+  ],
+  "C500": [
+   "Canon EOS C500 Mark II",
+   38.1,
+   20.1,
+   "https://www.usa.canon.com/shop/p/eos-c500-mark-ii"
+  ],
+  "C300D": [
+   "Canon EOS C300 Mark III 4K DCI",
+   26.2,
+   13.8,
+   "https://www.usa.canon.com/shop/p/eos-c300-mark-iii"
+  ],
+  "C300U": [
+   "Canon EOS C300 Mark III UHD",
+   24.6,
+   13.8,
+   "https://www.usa.canon.com/shop/p/eos-c300-mark-iii"
+  ],
+  "C70D": [
+   "Canon EOS C70 4K DCI",
+   26.2,
+   13.8,
+   "https://www.usa.canon.com/support/p/eos-c70"
+  ],
+  "C70U": [
+   "Canon EOS C70 UHD",
+   24.6,
+   13.8,
+   "https://www.usa.canon.com/support/p/eos-c70"
+  ],
+  "GEM": [
+   "RED DSMC2 GEMINI 5K",
+   30.72,
+   18,
+   "https://docs.red.com/955-0172/DSMC2GEMINIOperationGuide/en-us/Content/A_TechSpecs/Specs_DSMC2_GEMINI.htm"
+  ],
+  "MON": [
+   "RED DSMC2 MONSTRO 8K VV",
+   40.96,
+   21.6,
+   "https://docs.red.com/955-0170/DSMC2MONSTROOperationGuide/en-us/Content/A_TechSpecs/Specs_DSMC2_MONSTRO.htm"
+  ],
+  "SCW": [
+   "RED SCARLET-W 5K",
+   25.6,
+   13.5,
+   "https://docs.red.com/955-0153/SCARLETWDRAGONOperationGuide/en-us/Content/A_TechSpecs/Specs_SW_5K.htm"
+  ],
+  "KOM6": [
+   "RED KOMODO 6K",
+   27.03,
+   14.26,
+   "https://docs.red.com/955-0190_v1.4/955-0190_v1.4.1_REV-1.0_RED_PS_KOMODO_Operation_Guide/Content/A_TechSpecs/Specs_KOMODO_6K.htm"
+  ],
+  "VR8S": [
+   "RED V-RAPTOR 8K S35",
+   26.21,
+   13.82,
+   "https://docs.red.com/955-0215/955-0215_V1.4_Rev-B%20RED%20PS%2C%20V-RAPTOR%208K%20S35%20Operation%20Guide/Content/C_TechSpecs/Specs_V-RAPTOR.htm"
+  ],
+  "BUR86A": [
+   "Sony BURANO 8.6K 16:9",
+   35.9,
+   20.2,
+   "https://pro.sony/ue_US/products/digital-cinema-cameras/burano"
+  ],
+  "BUR86B": [
+   "Sony BURANO 8.6K 17:9",
+   35.9,
+   18.9,
+   "https://pro.sony/ue_US/products/digital-cinema-cameras/burano"
+  ],
+  "BUR6A": [
+   "Sony BURANO 6K 16:9",
+   33.6,
+   18.9,
+   "https://pro.sony/ue_US/products/digital-cinema-cameras/burano"
+  ],
+  "BUR6B": [
+   "Sony BURANO 6K 17:9",
+   33.6,
+   17.7,
+   "https://pro.sony/ue_US/products/digital-cinema-cameras/burano"
+  ],
+  "BUR38": [
+   "Sony BURANO 3.8K 16:9",
+   32,
+   18,
+   "https://pro.sony/ue_US/products/digital-cinema-cameras/burano"
+  ],
+  "BUR58A": [
+   "Sony BURANO S35 5.8K 16:9",
+   24,
+   13.5,
+   "https://pro.sony/ue_US/products/digital-cinema-cameras/burano"
+  ],
+  "BUR58B": [
+   "Sony BURANO S35 5.8K 17:9",
+   24,
+   12.6,
+   "https://pro.sony/ue_US/products/digital-cinema-cameras/burano"
+  ],
+  "BUR4": [
+   "Sony BURANO S35c 4K 17:9",
+   17,
+   9,
+   "https://pro.sony/ue_US/products/digital-cinema-cameras/burano"
+  ],
+  "SV01": [
+   "Sony VENICE 3.8K 16:9",
+   22.8,
+   12.8,
+   "https://pro.sony/ue_US/products/digital-cinema-cameras/venice"
+  ],
+  "SV02": [
+   "Sony VENICE 4K 2.39:1",
+   24.3,
+   10.3,
+   "https://pro.sony/ue_US/products/digital-cinema-cameras/venice"
+  ],
+  "SV03": [
+   "Sony VENICE 4K 17:9",
+   24.3,
+   12.8,
+   "https://pro.sony/ue_US/products/digital-cinema-cameras/venice"
+  ],
+  "SV04": [
+   "Sony VENICE 4K 4:3",
+   24.3,
+   18,
+   "https://pro.sony/ue_US/products/digital-cinema-cameras/venice"
+  ],
+  "SV05": [
+   "Sony VENICE 4K 6:5",
+   24.3,
+   20.4,
+   "https://pro.sony/ue_US/products/digital-cinema-cameras/venice"
+  ],
+  "SV06": [
+   "Sony VENICE 5.7K 16:9",
+   33.7,
+   19,
+   "https://pro.sony/ue_US/products/digital-cinema-cameras/venice"
+  ],
+  "SV07": [
+   "Sony VENICE 6K 2.39:1",
+   35.9,
+   15,
+   "https://pro.sony/ue_US/products/digital-cinema-cameras/venice"
+  ],
+  "SV08": [
+   "Sony VENICE 6K 17:9",
+   36,
+   19,
+   "https://pro.sony/ue_US/products/digital-cinema-cameras/venice"
+  ],
+  "SV09": [
+   "Sony VENICE 6K 1.85:1",
+   36,
+   19.4,
+   "https://pro.sony/ue_US/products/digital-cinema-cameras/venice"
+  ],
+  "SV10": [
+   "Sony VENICE 6K 3:2",
+   35.9,
+   24,
+   "https://pro.sony/ue_US/products/digital-cinema-cameras/venice"
+  ],
+  "SV211": [
+   "Sony VENICE 2 5.4K 16:9",
+   22.6,
+   12.7,
+   "https://pro.sony/ue_US/products/digital-cinema-cameras/venice2"
+  ],
+  "SV212": [
+   "Sony VENICE 2 5.8K 17:9",
+   24.1,
+   12.7,
+   "https://pro.sony/ue_US/products/digital-cinema-cameras/venice2"
+  ],
+  "SV213": [
+   "Sony VENICE 2 5.5K 2.39:1",
+   22.8,
+   9.55,
+   "https://pro.sony/ue_US/products/digital-cinema-cameras/venice2"
+  ],
+  "SV214": [
+   "Sony VENICE 2 5.8K 6:5",
+   24.1,
+   20.2,
+   "https://pro.sony/ue_US/products/digital-cinema-cameras/venice2"
+  ],
+  "SV215": [
+   "Sony VENICE 2 5.8K 4:3",
+   24.1,
+   17.8,
+   "https://pro.sony/ue_US/products/digital-cinema-cameras/venice2"
+  ],
+  "SV216": [
+   "Sony VENICE 2 7.6K 16:9",
+   32,
+   18,
+   "https://pro.sony/ue_US/products/digital-cinema-cameras/venice2"
+  ],
+  "SV217": [
+   "Sony VENICE 2 8.1K 16:9",
+   33.8,
+   19,
+   "https://pro.sony/ue_US/products/digital-cinema-cameras/venice2"
+  ],
+  "SV218": [
+   "Sony VENICE 2 8.2K 17:9",
+   34.1,
+   18,
+   "https://pro.sony/ue_US/products/digital-cinema-cameras/venice2"
+  ],
+  "SV219": [
+   "Sony VENICE 2 8.2K 2.39:1",
+   34.1,
+   14.3,
+   "https://pro.sony/ue_US/products/digital-cinema-cameras/venice2"
+  ],
+  "SV220": [
+   "Sony VENICE 2 8.6K 17:9",
+   35.9,
+   19,
+   "https://pro.sony/ue_US/products/digital-cinema-cameras/venice2"
+  ],
+  "SV221": [
+   "Sony VENICE 2 8.6K 3:2",
+   35.9,
+   24,
+   "https://pro.sony/ue_US/products/digital-cinema-cameras/venice2"
   ]
  }
 }

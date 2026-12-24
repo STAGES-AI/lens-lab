@@ -98,7 +98,84 @@ ROWS={
 ('Nostalgic negative study','Digital study','colorfx',.981,.99,.059,.012,.119,.0049,.006,0,'color'),
 ('Pro Neg Hi study','Digital study','colorfx',1.063,.964,.014,.005,.114,.0014,.003,0,'color'),
 ('Pro Neg Std study','Digital study','colorfx',.954,.917,.019,.004,.108,.0022,.003,0,'color'),
-('Sepia study','Digital study','colorfx',1.071,0,.158,.004,.134,.0031,.011,0,'pan')]
+('Sepia study','Digital study','colorfx',1.071,0,.158,.004,.134,.0031,.011,0,'pan')],
+# IDs are assigned in insertion order. Keep legacy groups in place when expanding.
+'Eastman archive':[
+('Eastman Tri-X · 5233','320 D / 250 T','kh',1.208,0,0,0,.124,.0027,.047,.015,'pan'),
+('Kodak Plus-X Reversal · 7276','50 D / 40 T','kh',1.285,0,0,0,.156,.0005,.017,.009,'pan'),
+('Eastman XT-Pan · 5220','25 D / 20 T','kh',1.169,0,0,0,.095,.0004,.008,.002,'pan'),
+('Eastman 4-X · 5224','500 D / 400 T','kh',1.128,0,0,0,.098,.0044,.063,.017,'pan'),
+('Eastman Color · 5251','50 tungsten','kh',1.041,.825,.039,.012,.143,.0048,.024,.023,'color'),
+('Eastman Color · 5254','100 tungsten','kh',1.114,.956,.056,.018,.119,.0028,.032,.026,'color'),
+('Eastman Color II · 5247','100 T / 64 D','kh',1.142,1.048,.031,.006,.113,.0016,.021,.016,'color'),
+('Eastman Primetime · 5600','640 tungsten','kh',.916,.894,-.039,-.014,.101,.0062,.045,.024,'color')],
+'EXR archive':[
+('Eastman EXR 50D · 5245','50 daylight','kh',1.112,1.101,.019,.007,.096,.0008,.007,.006,'color'),
+('Eastman EXR 100T · 5248','100 tungsten','kh',1.082,1.039,-.008,.004,.087,.0012,.012,.011,'color'),
+('Eastman EXR 200T · 5293','200 tungsten','kh',1.061,1.018,-.016,.007,.104,.0017,.015,.012,'color'),
+('Eastman EXR Ultra Latitude · 5287','200 tungsten','kh',.925,.896,-.011,.001,.139,.0045,.022,.009,'color'),
+('Eastman EXR 500T · 5296','500 tungsten','kh',1.094,1.044,-.038,.017,.115,.0027,.037,.019,'color'),
+('Eastman EXR 500T · 5298','500 tungsten','kh',1.053,.995,-.027,.009,.094,.0021,.031,.021,'color')],
+'VISION archive':[
+('Kodak VISION 200T · 5274','200 tungsten','kh',1.046,1.074,-.015,.006,.099,.001,.018,.01,'color'),
+('Kodak VISION 250D · 5246','250 daylight','kh',1.084,1.086,.013,-.003,.091,.0017,.021,.013,'color'),
+('Kodak VISION 320T · 5277','320 tungsten','kh',.943,.909,-.017,.012,.094,.0038,.027,.018,'color'),
+('Kodak VISION 500T · 5279','500 tungsten','kh',1.077,1.091,-.042,.009,.086,.0018,.036,.024,'color'),
+('Kodak VISION 800T · 5289','800 tungsten','kh',1.021,.933,-.057,.016,.111,.0049,.054,.031,'color')],
+'VISION2 archive':[
+('Kodak VISION2 50D · 5201','50 daylight','kh',1.045,1.06,.012,.003,.079,.0007,.009,.007,'color'),
+('Kodak VISION2 100T · 5212','100 tungsten','kh',1.039,1.003,-.01,.004,.082,.0009,.012,.009,'color'),
+('Kodak VISION2 200T · 5217','200 tungsten','kh',1.023,1.011,-.022,.008,.087,.0014,.018,.012,'color'),
+('Kodak VISION2 500T · 5218','500 tungsten','kh',1.012,1.025,-.031,.01,.095,.0021,.028,.019,'color'),
+('VISION2 Expression · 5229','500 tungsten','kh',.901,.794,.003,.012,.119,.0053,.025,.016,'color')],
+'Kodak reversal archive':[
+('Ektachrome Commercial · 7252','25 tungsten','kh',.933,.893,-.025,.005,.125,.0047,.012,.012,'color'),
+('Ektachrome EF · 7241','160 daylight','kh',1.288,1.224,.036,-.005,.189,.0009,.037,.024,'color'),
+('Ektachrome EF · 7242','125 tungsten','kh',1.259,1.179,-.05,.023,.171,.0007,.034,.022,'color'),
+('Ektachrome Video News · 7239','160 daylight','kh',1.188,1.083,.018,-.021,.153,.0024,.041,.017,'color'),
+('Kodachrome 40 · 7270','40 Type A','kh',1.312,1.208,.067,.009,.184,.0004,.026,.014,'color'),
+('Ektachrome 100D · 5285','100 daylight','kh',1.177,1.192,.011,.002,.159,.0006,.015,.01,'color')],
+'Fujichrome archive':[
+('Fujichrome Astia 100F','100 daylight','fslide',1.026,.921,.009,.008,.131,.0014,.008,.006,'color'),
+('Fujichrome Provia 400F','400 daylight','fslide',1.153,1.15,-.009,.012,.158,.0011,.028,.012,'color'),
+('Fujichrome 64T Type II','64 tungsten','fslide',1.103,1.007,-.049,.006,.122,.001,.011,.008,'color'),
+('Fujichrome Sensia 100','100 daylight','fslide',1.132,1.113,.012,-.002,.147,.0012,.016,.009,'color'),
+('Fujichrome Sensia 200','200 daylight','fslide',1.128,1.141,.019,.007,.152,.0017,.023,.011,'color'),
+('Fujichrome Sensia 400','400 daylight','fslide',1.09,1.096,.008,-.009,.16,.0022,.035,.014,'color')],
+'Fujicolor negatives':[
+('Fujicolor PRO 160S','160 daylight','fneg',.944,.91,-.004,.009,.085,.0027,.012,.01,'color'),
+('Fujicolor PRO 160C','160 daylight','fneg',1.091,1.127,-.012,.013,.094,.0013,.014,.011,'color'),
+('Fujicolor PRO 800Z','800 daylight','fneg',1.064,1.092,-.008,.006,.107,.0034,.034,.018,'color'),
+('Fujicolor NPL 160','160 tungsten','fneg',.96,.936,-.046,.007,.089,.0021,.015,.008,'color'),
+('Fujicolor Superia 100','100 daylight','fneg',1.07,1.126,.007,-.016,.119,.0013,.016,.011,'color'),
+('Fujicolor C200','200 color','fc200',1.032,1.085,.017,-.022,.137,.0026,.024,.014,'color'),
+('Fujicolor Superia X-TRA 400','400 color','fx400',1.102,1.171,-.009,-.019,.13,.0017,.032,.015,'color')],
+'Rollei':[
+('Rollei RPX 25','25 mono','rr25',1.17,0,0,0,.113,.0008,.008,.004,'pan'),
+('Rollei RPX 100','100 mono','rr100',1.046,0,0,0,.117,.0016,.017,.007,'pan'),
+('Rollei RPX 400','400 mono','rr400',1.083,0,0,0,.116,.0027,.037,.012,'pan'),
+('Rollei Retro 80S','80 mono','rr80s',1.201,0,0,0,.145,.0006,.014,.005,'red'),
+('Rollei Retro 400S','400 mono','rr400s',1.161,0,0,0,.132,.0016,.029,.012,'red'),
+('Rollei Superpan 200','200 extended red','rs200',1.081,0,0,0,.097,.0011,.02,.003,'red'),
+('Rollei Infrared','200–400 extended red','rinf',1.313,0,0,0,.166,.0012,.025,.023,'red'),
+('Rollei Ortho 25 Plus','25 ortho','ro25',1.451,0,0,0,.19,0,.006,.002,'ortho'),
+('Rollei Blackbird','64 mono','rblack',1.38,0,0,0,.181,.0003,.009,.007,'pan'),
+('Rollei Crossbird','200 C-41','rcross',1.263,1.284,-.061,-.083,.175,.0013,.032,.018,'color'),
+('Rollei Redbird','400 redscale','rred',1.214,1.158,.119,-.013,.176,.0033,.045,.058,'redscale')],
+'Film Washi':[
+('Washi F · X-ray','100 ortho','w135',1.286,0,0,0,.157,.0034,.038,.116,'ortho'),
+('Washi Z · Aerial','400 extended red','w135',1.191,0,0,0,.134,.0024,.034,.014,'red'),
+('Washi X · Maskless','100 color','w135',1.142,1.268,.087,.014,.131,.0035,.028,.036,'color'),
+('Washi S · Sound','50 mono','w135',1.33,0,0,0,.098,.0004,.009,.001,'pan'),
+('Washi A · Leader','12 ortho','w135',1.662,0,0,0,.222,.0001,.007,.003,'ortho'),
+('Washi D · Aerial','500 mono','w135',1.261,0,0,0,.128,.0008,.031,.012,'pan')],
+'European monochrome':[
+('Ferrania P30','80 mono','fp30',1.267,0,0,0,.116,.0002,.013,.009,'pan'),
+('Fomapan R 100','100 reversal','fr100',1.281,0,0,0,.169,.0008,.015,.007,'pan'),
+('Foma Ortho 400','400 ortho','fo400',1.162,0,0,0,.14,.0021,.035,.013,'ortho'),
+('ADOX CMS 20 II','20 in Adotech','acms',1.242,0,0,0,.135,.0002,.003,.002,'pan'),
+('ADOX HR-50','50 extended red','ahr',1.154,0,0,0,.112,.0009,.011,.004,'red'),
+('ADOX Silvermax','B&W negative','asm',.912,0,0,0,.089,.0011,.012,.002,'pan')]
 }
 # Scene-linear Rec.709. Cross-channel responses are visual studies and cannot recover spectral data.
 MATRICES={

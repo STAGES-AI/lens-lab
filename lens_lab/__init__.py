@@ -70,15 +70,16 @@ def draw_lens(l,s,c,family):
     group=l.column(align=True)
     group.prop(s,'ll_family',text='Kit')
     lenses=optics.FOCALS[family]
-    zoom=family in ('AZ','PZ')
+    marks=library.GLASS[family]['data'] if family in library.GLASS else []
+    zoom=any(len(mark)>3 for mark in marks)
     count=2 if zoom else 4 if len(lenses)>6 else len(lenses)
     for i,mm in enumerate(lenses):
         if i%count==0:
             row=group.row(align=True)
         selected=c.get('ll_family')==family and abs(c.get('ll_mark',c.lens)-mm)<0.01
         label=f'{mm:g}' + (' mm' if len(lenses)==1 else '')
-        if zoom:
-            label+='–'+str(library.GLASS[family]['data'][i][3])
+        if zoom and len(marks[i])>3:
+            label+=f'–{marks[i][3]:g}'
         op=row.operator('lens_lab.lens',text=label,depress=selected)
         op.family=family
         op.mm=mm
@@ -169,6 +170,72 @@ def draw_edge(l,s):
             l.label(text='Group is disconnected',icon='ERROR')
 
 
+def catalog():
+    """Stable keys for search, independent of display order."""
+    rows = {}
+    for key, gate in library.GATES.items():
+        rows['G_'+key] = ('Camera  /  '+gate[0], 'Sensor', key, None)
+    for key, lengths in optics.FOCALS.items():
+        for i, mm in enumerate(lengths):
+            focal = f'{mm:g}'
+            if key in library.GLASS:
+                data = library.GLASS[key]['data'][i]
+                if len(data)>3:
+                    focal += f'–{data[3]:g}'
+            label = f'Lens  /  {optics.KITS[key][0]}  /  {focal} mm'
+            rows[f'L_{key}_{mm:g}'] = (label, 'Glass', key, mm)
+    for family, entries in film.ITEMS.items():
+        for key, name, *_ in entries:
+            rows['F_'+key] = (f'{family}  /  {name}', 'Film', family, key)
+    return rows
+
+
+CATALOG = catalog()
+
+
+class LL_OT_Find(Operator):
+    bl_idname = 'lens_lab.find'
+    bl_label = 'Find camera, lens or film'
+    bl_description = 'Search the whole catalog and apply the selected gate, lens, stock, print or study'
+    bl_property = 'entry'
+    bl_options = {'UNDO'}
+    entry: EnumProperty(items=[(key, row[0], 'Apply '+row[0]) for key,row in CATALOG.items()])
+
+    @classmethod
+    def poll(cls, context):
+        cam = context.scene.camera if context.scene else None
+        return bool(cam and cam.type == 'CAMERA' and cam.data.type == 'PERSP')
+
+    def invoke(self, context, event):
+        context.window_manager.invoke_search_popup(self)
+        return {'RUNNING_MODAL'}
+
+    def execute(self, context):
+        if not self.properties.is_property_set('entry'):
+            return {'CANCELLED'}
+        _, kind, group, val = CATALOG[self.entry]
+        scene = context.scene
+        if kind == 'Glass':
+            result = bpy.ops.lens_lab.lens(family=group, mm=val)
+            if 'FINISHED' in result:
+                scene.ll_family = group
+            return result
+        if kind == 'Sensor':
+            scene.ll_gate = group
+            return bpy.ops.lens_lab.set_gate()
+        previous = scene.ll_stock_family, scene.ll_stock
+        scene.ll_stock_family = group
+        scene.ll_stock = val
+        success = False
+        try:
+            result = bpy.ops.lens_lab.stock()
+            success = 'FINISHED' in result
+            return result
+        finally:
+            if not success:
+                scene.ll_stock_family, scene.ll_stock = previous
+
+
 class LL_PT_Desk(Panel):
     bl_idname='LL_PT_desk'
     bl_space_type='VIEW_3D'
@@ -202,6 +269,7 @@ class LL_PT_Desk(Panel):
         if optics.shared_tree(s.compositing_node_group):
             l.label(text='Shared finish controls',icon='INFO')
             l.operator('lens_lab.make_local',text='Separate scene finish',icon='UNLINKED').part='FINISH'
+        l.operator('lens_lab.find', text='Find camera, lens or film', icon='VIEWZOOM')
         draw_lens(l,s,ob.data,s.ll_family)
         b=panel(l,'gate','Format & sources','CAMERA_DATA',True)
         if b: library.draw_gate(b,s,ob.data)
@@ -242,7 +310,7 @@ class LL_PT_Desk(Panel):
             b.label(text='Independent simulations')
 
 
-CLASSES=(LL_OT_Local,framing.LL_OT_Hold,nodes.LL_OT_Layer,film.LL_OT_Stock,film.LL_OT_Lut,effects.LL_OT_Fx,
+CLASSES=(LL_OT_Find,LL_OT_Local,framing.LL_OT_Hold,nodes.LL_OT_Layer,film.LL_OT_Stock,film.LL_OT_Lut,effects.LL_OT_Fx,
          rigs.LL_OT_Rig,rigs.LL_OT_Previous,rigs.LL_OT_Target,rigs.LL_OT_Key,
          optics.LL_OT_Lens,optics.LL_OT_Squeeze,optics.LL_OT_Edge,bridge.LL_OT_Export,
          library.LL_OT_Gate,presets.LL_OT_Save,presets.LL_OT_Load,LL_OT_View,LL_PT_Desk)

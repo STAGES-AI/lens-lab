@@ -4,9 +4,9 @@
 
 Build a camera move, fit a lens, and carry the shot into post. This independent Blender 5.2 extension works offline. The rig and the compositor groups are ordinary Blender data, so another artist can open a saved scene and inspect how the shot works.
 
-**Blender 5.2+ · Extension 1.1.0 · Free for personal and commercial work**
+**Blender 5.2+ · Extension 1.2.0 · Free for personal and commercial work**
 
-Get the installable `lens_lab-1.1.0.zip` from [STAGES Lens Lab releases](https://github.com/STAGES-AI/lens-lab/releases). GitHub's automatically generated source archives have a different layout. If you work from source, run `python3 build.py` in the project root.
+Get the installable `lens_lab-1.2.0.zip` from [STAGES Lens Lab releases](https://github.com/STAGES-AI/lens-lab/releases). GitHub's automatically generated source archives have a different layout. If you work from source, run `python3 build.py` in the project root.
 
 ## First shot
 
@@ -18,6 +18,12 @@ Get the installable `lens_lab-1.1.0.zip` from [STAGES Lens Lab releases](https:/
 6. For the soft 32 mm look, choose **Soft edge → 32 mm**, then **Edge falloff → Add edge falloff**. Start at 65% and adjust the clear radius and blur per 1,000 pixels of width. This is an independent field-softness study. It is not a measured replica of a named lens.
 7. In **Optical effects** add the desired layers. Then apply one **Film stocks & print** profile, followed by an optional print. Each layer is scene-wide. A lens switch or camera cut does not turn off an existing composite. Review the order and bypass any treatment already baked into the input.
 
+## Search the entire kit
+
+With a perspective camera active, click **Find camera, lens or film** in the Lens Lab sidebar. Search for a model, focal length or emulsion. Choosing a result applies it immediately. Escape cancels the search. Undo restores the previous choice.
+
+A camera entry changes the sensor gate at the current focal length. A lens takes the selected format into account. Stocks and digital studies replace the stock layer. Print looks have a separate slot. For a neutral comparison, bypass a previously applied print or optical effect before comparing stocks.
+
 ## Try a dolly zoom
 
 Mark focus on an object in front of the camera. Press **Framing memory → Remember framing**. Key the movement and lens. Move forward several frames and change the dolly travel. **Match scale** solves a new focal length from the new axial depth, the stored depth and the active horizontal gate. Key both controls. The subject stays the same size at the marks while its background changes perspective. Between the marks, refine the curves as necessary.
@@ -28,14 +34,14 @@ Mark focus on an object in front of the camera. Press **Framing memory → Remem
 
 | Library | Coverage | Meaning |
 | --- | ---: | --- |
-| Cinema references | 289 choices in 27 families | Published focal lengths, zoom endpoints and widest T-stops. 274 entries also show close focus. |
+| Cinema references | 425 choices in 46 families | Published focal lengths, zoom endpoints and widest T-stops. 410 entries also show close focus. |
 | Original starter kit | 16 choices | Clean, spherical, anamorphic and soft-edge studies. |
-| Camera gates | 10 | Active sensor dimensions for selected recording modes. Camera electronics and color science are outside this model. |
-| Film and print | 73 | 71 capture profiles and two print responses. Each has an editable RGB interpretation. |
+| Camera gates | 69 | Active sensor dimensions for selected recording modes. Camera electronics and color science are outside this model. |
+| Film and print | 139 | 137 capture profiles and two print responses. Each has an editable RGB interpretation. |
 | Digital studies | 8 | Separate looks inspired by digital rendering modes. |
 | Optical library | 45 presets | Multiple tunings across diffusion, glare, streaks, stars, field shading, color separation, bokeh, blur and detail. Several use the same underlying renderer operation. |
 
-The 12 zoom choices start at the wide end. Change **Focal length** within the listed range. A prime can be adjusted beyond its marked focal length. When adjusting the mount operation between marks, the nearest listed lens provides the starting values. The panel warns when the focal is off mark or a manual focus distance falls below a published minimum. These are references, not movement restrictions.
+The 15 zoom choices start at the wide end. Change **Focal length** within the listed range. A prime can be adjusted beyond its marked focal length. When adjusting the mount operation between marks, the nearest listed lens provides the starting values. The panel warns when the focal is off mark or a manual focus distance falls below a published minimum. These are references, not movement restrictions.
 
 Use **Lens presets** to exchange a custom .lens.json file with another Blender artist. It keeps the glass settings while respecting the recipient’s framing offsets, focus and rig. Applying a kit changes the optics of the scene camera. If preserving this camera is important, create a new rig first. Existing keys may reassert themselves on a frame change.
 

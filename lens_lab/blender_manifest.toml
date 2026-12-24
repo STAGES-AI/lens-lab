@@ -1,7 +1,7 @@
 # Authored and designed by Dustin Hollywood, NAKID™ PICTURES, LLC and STAGES AI, LLC · © 2027
 schema_version = "1.0.0"
 id = "lens_lab"
-version = "1.1.0"
+version = "1.2.0"
 name = "STAGES Lens Lab"
 tagline = "Stage camera moves, tune cinema lenses and send shots to post"
 maintainer = "STAGES AI, LLC"

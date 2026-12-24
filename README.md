@@ -1,16 +1,38 @@
-![STAGES Lens Lab • Cinema tools for Blender](docs/media/lens-lab.webp)
+[![STAGES Lens Lab • Cinema tools for Blender](docs/media/lens-lab.webp)](https://github.com/STAGES-AI/lens-lab/releases/download/v1.2.0/STAGES-Lens-Lab-Extended.mp4)
 
 # STAGES Lens Lab
 
-**Free for Blender 5.2+**  ·  **v1.1.0**  ·  Runs offline  ·  GPL-3.0-or-later
+**Free for Blender 5.2+**  ·  **v1.2.0**  ·  Runs offline  ·  GPL-3.0-or-later
 
-[**Download the extension**](https://github.com/STAGES-AI/lens-lab/releases)  ·  [First shot](#first-shot)  ·  [Camera manual](MANUAL.md)  ·  [Post workflows](docs/POST.md)  ·  [Support](#the-studios)
+[**Download the extension**](https://github.com/STAGES-AI/lens-lab/releases)  ·  [Full catalog](docs/CATALOG.md)  ·  [First shot](#first-shot)  ·  [Camera manual](MANUAL.md)  ·  [Post workflows](docs/POST.md)  ·  [Support](#the-studios)
 
 Hold a face the same size while the room stretches behind it. Let the corners of a 32 mm frame fall out of focus. Carry that same camera move into post.
 
 Lens Lab puts camera rigs, lens controls and a film lab in Blender’s **N** sidebar. The rig stays editable in the scene. Open the compositor and you can follow the light through every layer.
 
+## Watch the full catalog
+
+[**▶ Download the 9:15 catalog film**](https://github.com/STAGES-AI/lens-lab/releases/download/v1.2.0/STAGES-Lens-Lab-Extended.mp4) · 1080p · 24 fps · Silent · 535 MiB
+
+Watch full screen for the smallest labels. Start with six looks on one moving shot. Then pause on any comparison to see what changes when you switch formats, focal lengths or film profiles.
+
+| Jump to | On screen |
+|---|---|
+| 00:10 | Six film wipes on the same camera move |
+| 00:26.5 | 69 camera formats with a fixed 50 mm lens |
+| 01:08.5 | 441 lens choices across 50 kits, with zooms at the wide end |
+| 06:34 | 147 film, print and digital profiles on the same exposure |
+| 09:02 | From Blender to post, followed by a Christmas greeting |
+
+## Christmas showcase
+
+[![Play the 40-second Christmas showcase with six moving film comparisons and a greeting for the open source community](docs/media/christmas.webp)](https://github.com/STAGES-AI/lens-lab/releases/download/v1.1.0/STAGES-Lens-Lab-Christmas.mp4)
+
+[Download the Christmas film in 1080p](https://github.com/STAGES-AI/lens-lab/releases/download/v1.1.0/STAGES-Lens-Lab-Christmas.mp4) · 40 seconds · Silent · Version 1.1.0
+
 ## One move, six looks
+
+These six looks are a short selection. In Blender, open **N → Lens Lab → Find camera, lens or film**. Search all [69 camera formats](docs/CATALOG.md#gates), [441 lens choices](docs/CATALOG.md#glass) and [147 film, print and digital profiles](docs/CATALOG.md#film-and-print). Selecting a result applies it to your scene.
 
 Watch the white light on the right. As each wipe crosses the sculpture, the metal changes color, the reflections separate and the highlights spread. Both sides of each wipe come from the same camera exposure.
 
@@ -28,7 +50,7 @@ The stills follow the move in order. Only the last treatment adds **Blue streak*
 
 ## First shot
 
-1. Get **`lens_lab-1.1.0.zip`** from [Releases](https://github.com/STAGES-AI/lens-lab/releases). Keep it zipped. If you have a GitHub source archive instead, [build the installer](CONTRIBUTING.md).
+1. Get **`lens_lab-1.2.0.zip`** from [Releases](https://github.com/STAGES-AI/lens-lab/releases). Keep it zipped. If you have a GitHub source archive instead, [build the installer](CONTRIBUTING.md).
 2. In Blender open **Edit → Preferences → Get Extensions → menu → Install from Disk**. Choose the ZIP and enable **STAGES Lens Lab**.
 3. In the **3D Viewport** press **N → Lens Lab**. Center a subject in a perspective camera. Under **Focus & iris**, enable **Depth of field** and set **Target** to your subject. Choose **Camera rig → Orbit**.
 4. Choose **Spherical → 50 mm**. Set **Arc** to **0°** on frame 1 and press **Key move**. On frame 49 set **Arc** to **24°** and press **Key move** again. Scrub the two marks. At 24 fps they’re two seconds apart.
@@ -41,9 +63,9 @@ The stills follow the move in order. Only the last treatment adds **Blue streak*
 | Department | Included | What you can change |
 |---|---|---|
 | Movement | Dolly, Orbit, Jib | Travel, arc, boom and head angles. Return to the original camera with **Source**. |
-| Glass | 305 choices across 31 kits | 289 cinema references and 16 original starting points. Set focal length, iris, squeeze and focus. |
-| Format | 10 sensor gates | Match field of view across gates or match subject size through a dolly move. |
-| Film | 71 capture profiles, 2 prints, 8 digital studies | Set the color response, add grain and halation, then compare a print pass. |
+| Glass | 441 choices across 50 kits | 425 cinema references and 16 original starting points. Set focal length, iris, squeeze and focus. |
+| Format | 69 sensor gates | Match field of view across gates or match subject size through a dolly move. |
+| Film | 137 capture profiles, 2 prints, 8 digital studies | Set the color response, add grain and halation, then compare a print pass. |
 | Optics | 45 presets plus edge falloff | Layer diffusion, distortion, streaks and bokeh. Bypass each treatment independently. |
 
 [Browse the full catalog](docs/CATALOG.md) · [Read the manual](MANUAL.md) · [Check the references and modeling limits](RESEARCH.md)

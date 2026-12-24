@@ -26,9 +26,14 @@ Search for **STAGES Lens Lab** under **Add-ons**. A check beside the name means 
 
 ## 4 · Find the panel and try an orbit
 
-Return to the **3D Viewport**. Hover the pointer over the scene, press **N** if the sidebar is closed, then select the vertical **Lens Lab** tab on the right. Pick a perspective camera or click **Orbit** to make one. Click the camera icon beside its name to see through it.
+Return to the **3D Viewport**. Hover the pointer over the scene, press **N** if the sidebar is closed, then select the vertical **Lens Lab** tab on the right.
 
-Open **Camera rig** and choose **Orbit** if you haven’t created a rig yet. Under **Kit**, choose **Spherical** and click **85**. Change **Arc** and watch the camera travel around the subject. The lens barrel in these images is the object being photographed. You can use any object in your scene.
+1. Choose a perspective scene camera. Click the camera icon beside its name to see through it. If your scene has no camera, add one with **Shift+A → Camera** and assign it in **Scene Properties → Camera**.
+2. Aim the camera so the subject’s origin sits on the optical axis. In **Focus & iris**, enable **Depth of field** and set **Target** to your subject.
+3. Choose **Camera rig → Orbit**. The pivot is set on the camera axis at the current focus depth when you create the rig. Changing focus later leaves that pivot in place.
+4. Under **Kit**, choose **Spherical** and click **85**. Change **Arc** to move around the pivot. The lens barrel in these images is the object being photographed.
+
+If you choose **Orbit** with no scene camera, Lens Lab creates a camera with a default pivot six meters ahead. It won’t automatically orbit your selected object.
 
 ![Full Blender window at frame 47 with Lens Lab open, the 85 mm spherical setting highlighted and the orbit and depth of field controls visible.](media/orbit-85.webp)
 
